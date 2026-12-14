@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Track & Policy & DGPs & Cells & Selected $\Delta$MASE & Win rate\\
+\midrule
+Classical & Author prior & 18 & 270 & -0.511 [-0.545, -0.477] & 46.8\% [45.0, 48.4] \\
+Classical & Validation selected & 18 & 270 & -0.697 [-0.729, -0.667] & 50.1\% [48.4, 51.9] \\
+Deep & Author prior & 15 & 90 & -1.608 [-1.718, -1.492] & 65.3\% [62.7, 68.0] \\
+Deep & Validation selected & 15 & 90 & -1.848 [-1.980, -1.715] & 67.0\% [65.0, 69.2] \\
+\bottomrule
+\end{tabular}
+\caption{Author-prior and validation-selected policies. Selection uses replications 0--14; evaluation uses replications 15--29. Negative $\Delta$MASE favors the selected transformation over no processing.}
+\label{tab:policy-summary}
+\end{table}

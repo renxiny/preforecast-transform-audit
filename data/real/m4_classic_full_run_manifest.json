@@ -1,0 +1,33 @@
+{
+  "created_at": "2026-12-08T19:49:48.021961+08:00",
+  "protocol_version": "m4-classic-full-k8-v1",
+  "status": "prepared_not_trained",
+  "checkpoints_completed": 0,
+  "checkpoints_expected": 485,
+  "files": {
+    "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\scripts\\run_classic_full.py": {
+      "sha256": "1f5425a21a3410a800bcf661e36cd339e0896e889178636c5e9c0242e66c81f8",
+      "size_bytes": 10963
+    },
+    "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\scripts\\pilot_classic_models.py": {
+      "sha256": "2f78b08839cb2c57353276767956450cd9c32e2369336fe62021a86f8cf608d1",
+      "size_bytes": 23531
+    },
+    "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\m4_classic_full_plan.json": {
+      "sha256": "44baa7c6291021748010ba479ddb1bf5fb4398c8192d6bffc17c0d857a9f6b45",
+      "size_bytes": 2284
+    },
+    "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\m4_primary_sample.csv": {
+      "sha256": "b5a17f3722d6583e26a4b896176f83267bef5152114d8bb309ed5b5837297220",
+      "size_bytes": 84459
+    },
+    "D:\\xuexi\\yanjiusheng\\预印本复现\\src\\transformations_fixed.py": {
+      "sha256": "582098d061d1a3a67bb5623dd9638e9719fb060514e4a8285591f3979c59c9d2",
+      "size_bytes": 14269
+    },
+    "D:\\xuexi\\yanjiusheng\\预印本复现\\src\\production_run.py": {
+      "sha256": "3965af2f6ad800359d10bf08d35cbdd9bc265933cc9e7e52a686aa59bdd26080",
+      "size_bytes": 5662
+    }
+  }
+}

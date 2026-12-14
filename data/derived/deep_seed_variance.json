@@ -1,0 +1,103 @@
+{
+  "offset_dirs": [
+    "D:\\xuexi\\yanjiusheng\\\u9884\u5370\u672c\u590d\u73b0\\fuxian\\deep\\output\\main_deep_v1_r30",
+    "D:\\xuexi\\yanjiusheng\\\u9884\u5370\u672c\u590d\u73b0\\fuxian\\deep\\output\\p0_seed_offset_1_20261210",
+    "D:\\xuexi\\yanjiusheng\\\u9884\u5370\u672c\u590d\u73b0\\fuxian\\deep\\output\\p0_seed_offset_2_20261210",
+    "D:\\xuexi\\yanjiusheng\\\u9884\u5370\u672c\u590d\u73b0\\fuxian\\deep\\output\\p0_gpu_seed_offset_3_20261211",
+    "D:\\xuexi\\yanjiusheng\\\u9884\u5370\u672c\u590d\u73b0\\fuxian\\deep\\output\\p0_seed_offset_4_20261210"
+  ],
+  "n_units": 13500,
+  "n_offsets": 5,
+  "rows": [
+    {
+      "model": "gru",
+      "horizon": 4,
+      "effect_mean": 0.9468533897568683,
+      "effect_min_offset": 0.8751445473336372,
+      "effect_max_offset": 0.9893574329681191,
+      "seed_sd": 0.5567136060439116,
+      "rep_sd": 0.623047378071977,
+      "dgp_sd": 1.043851213941864,
+      "seed_variance_share_approx": 0.1733638248776914,
+      "sign_reversal_dgp_rate": 0.06666666666666667,
+      "n_offsets": 5,
+      "n_dgp": 15,
+      "n_rep": 30
+    },
+    {
+      "model": "gru",
+      "horizon": 12,
+      "effect_mean": 1.5398404983048046,
+      "effect_min_offset": 1.509566709451024,
+      "effect_max_offset": 1.5858343573911817,
+      "seed_sd": 0.4872321597421538,
+      "rep_sd": 0.9308260030933072,
+      "dgp_sd": 1.7304276192685182,
+      "seed_variance_share_approx": 0.05792652482693327,
+      "sign_reversal_dgp_rate": 0.06666666666666667,
+      "n_offsets": 5,
+      "n_dgp": 15,
+      "n_rep": 30
+    },
+    {
+      "model": "gru",
+      "horizon": 24,
+      "effect_mean": 0.9698027461122131,
+      "effect_min_offset": 0.8169654409725252,
+      "effect_max_offset": 1.1282555156362546,
+      "seed_sd": 1.6176812903473765,
+      "rep_sd": 1.5343271346516292,
+      "dgp_sd": 2.192323769290946,
+      "seed_variance_share_approx": 0.267648851494246,
+      "sign_reversal_dgp_rate": 0.13333333333333333,
+      "n_offsets": 5,
+      "n_dgp": 15,
+      "n_rep": 30
+    },
+    {
+      "model": "mlp",
+      "horizon": 4,
+      "effect_mean": 0.7888746846009975,
+      "effect_min_offset": 0.7537662548792354,
+      "effect_max_offset": 0.8090481581413422,
+      "seed_sd": 0.466892830722095,
+      "rep_sd": 0.7231732652339051,
+      "dgp_sd": 0.6790643200856,
+      "seed_variance_share_approx": 0.18134056137203045,
+      "sign_reversal_dgp_rate": 0.06666666666666667,
+      "n_offsets": 5,
+      "n_dgp": 15,
+      "n_rep": 30
+    },
+    {
+      "model": "mlp",
+      "horizon": 12,
+      "effect_mean": 0.9249404536166916,
+      "effect_min_offset": 0.9022978520096588,
+      "effect_max_offset": 0.9489229296875389,
+      "seed_sd": 0.509569464022076,
+      "rep_sd": 1.1299059519128671,
+      "dgp_sd": 0.9276812838173069,
+      "seed_variance_share_approx": 0.10833017242384883,
+      "sign_reversal_dgp_rate": 0.06666666666666667,
+      "n_offsets": 5,
+      "n_dgp": 15,
+      "n_rep": 30
+    },
+    {
+      "model": "mlp",
+      "horizon": 24,
+      "effect_mean": 2.372205752191197,
+      "effect_min_offset": 2.217069957561837,
+      "effect_max_offset": 2.458477835135429,
+      "seed_sd": 1.598051573327643,
+      "rep_sd": 1.6356922536536989,
+      "dgp_sd": 3.9732138729302315,
+      "seed_variance_share_approx": 0.121517269298308,
+      "sign_reversal_dgp_rate": 0.06666666666666667,
+      "n_offsets": 5,
+      "n_dgp": 15,
+      "n_rep": 30
+    }
+  ]
+}

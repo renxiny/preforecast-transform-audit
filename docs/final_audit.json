@@ -1,0 +1,33 @@
+{
+  "main_pdf": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\main.pdf",
+  "main_pdf_sha256": "52979bcd2f86c95959e5340659dbb800005bb9849f004ece3a87227dce115ca3",
+  "main_pdf_size": 1008872,
+  "supplement_pdf": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\supplement.pdf",
+  "supplement_pdf_sha256": "4902d859fa42bf64becc16fac0b8325831351a5c180a342c0b61eddb7906d459",
+  "supplement_pdf_size": 344172,
+  "main_log_issues": [],
+  "supplement_log_issues": [],
+  "word_count_main_and_front_matter": 8440,
+  "references_bib_entries": 69,
+  "references_cited": 67,
+  "source_manifest_files": 118,
+  "source_manifest_bytes": 55803489,
+  "boundary_manifest_files": 164,
+  "boundary_manifest_bytes": 58123498,
+  "classic_replication_files": 30,
+  "deep_replication_files": 30,
+  "required_outputs": {
+    "main.tex": true,
+    "main.pdf": true,
+    "titlepage.tex": true,
+    "body.tex": true,
+    "references.bib": true,
+    "supplement.tex": true,
+    "supplement.pdf": true,
+    "data/source_manifest.json": true,
+    "data/boundary_manifest.json": true,
+    "reports/boundary_paper_report.md": true,
+    "reports/data_inventory.md": true,
+    "reports/claim_evidence_map.md": true
+  }
+}

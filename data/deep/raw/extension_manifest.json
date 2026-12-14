@@ -1,0 +1,31 @@
+{
+  "status": "prepared_not_started",
+  "created_at": "2026-11-30T01:00:20.858851+00:00",
+  "source": "D:\\xuexi\\yanjiusheng\\预印本复现\\fuxian\\deep\\output\\main_deep_v1_r13",
+  "target": "D:\\xuexi\\yanjiusheng\\预印本复现\\fuxian\\deep\\output\\main_deep_v1_r30",
+  "source_reps": 13,
+  "target_reps": 30,
+  "source_rows": 14040,
+  "target_rows": 32400,
+  "source_sha256sums_sha256": "212bc9c17fb4f4f3f8d4c2c1733f33aaf4f21ab376ba5dd52929cf13b5b3dc3c",
+  "source_meta_sha256": "172950ca31d4504cdcae06f25e8fe87b1e0e993d5dafc09bdafd18d394a90bc5",
+  "source_config_sha256": "76eea6da5a3e8daa9cb54673303e78e37b4839afb735af24e25f567f3a8abb1b",
+  "code_sha256": {
+    "fuxian\\deep\\deep_runner.py": "b866020b82f8b6001d36aef6ecbc9cfdb231abbb210cf36425b58c3627c12fec",
+    "fuxian\\deep\\deep_parallel.py": "20ab71abd2c6f2425fef0567d8e9d0faf103323a51c514d363bdbdf70bdb26c1",
+    "fuxian\\deep\\deep_analyze.py": "d5224a41ee100262eb9ac3d9e80f9a3c2ee81596965f36be9c0d43a25e532be4",
+    "src\\dgp_balanced.py": "0afac691baf5bde707c70782f13336099ce2a839cbaf493e70bb3679ad477cd0",
+    "src\\transformations_fixed.py": "582098d061d1a3a67bb5623dd9638e9719fb060514e4a8285591f3979c59c9d2",
+    "src\\production_run.py": "3965af2f6ad800359d10bf08d35cbdd9bc265933cc9e7e52a686aa59bdd26080"
+  },
+  "validation": {
+    "top_reps": 13,
+    "shards": 36,
+    "top_cells": 14040,
+    "all_status_ok": true,
+    "all_finite_metrics": true,
+    "sha_manifest_verified": true,
+    "seed_pairing_verified": true
+  },
+  "extension_policy": "append_only_rep13_to_rep29"
+}

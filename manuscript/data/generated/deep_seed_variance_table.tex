@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Model & $h$ & Mean effect & Min offset & Max offset & Seed SD & Seed var. share & DGP sign reversals \\
+\midrule
+GRU & 4 & 0.947 & 0.875 & 0.989 & 0.557 & 17.3\% & 6.7\% \\
+GRU & 12 & 1.540 & 1.510 & 1.586 & 0.487 & 5.8\% & 6.7\% \\
+GRU & 24 & 0.970 & 0.817 & 1.128 & 1.618 & 26.8\% & 13.3\% \\
+MLP & 4 & 0.789 & 0.754 & 0.809 & 0.467 & 18.1\% & 6.7\% \\
+MLP & 12 & 0.925 & 0.902 & 0.949 & 0.510 & 10.8\% & 6.7\% \\
+MLP & 24 & 2.372 & 2.217 & 2.458 & 1.598 & 12.2\% & 6.7\% \\
+\bottomrule
+\end{tabular}
+\caption{Five-offset initialization sensitivity. Effects are DGP-equal means over the 15 primary DGPs and 30 replications. Seed variance share is an approximate descriptive decomposition against replication and DGP variance.}
+\label{tab:seed-variance}
+\end{table}

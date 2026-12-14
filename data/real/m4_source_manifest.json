@@ -1,0 +1,28 @@
+{
+  "manifest_version": "1.0",
+  "created_at": "2026-12-08T17:33:28.280970+08:00",
+  "workspace": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper",
+  "source_note": "User-provided M4 training series; official test truth is not present in this directory.",
+  "files": {
+    "M4-info.csv": {
+      "path": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\shujuji\\M4-info.csv",
+      "size_bytes": 4335598,
+      "sha256": "26a75cc9b9f65e351b39b0bdbb7e3464ac837df0baf541ab55abdd2ba1a14c88"
+    },
+    "m4_monthly_dataset.tsf": {
+      "path": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\shujuji\\m4_monthly_dataset.tsf",
+      "size_bytes": 77554719,
+      "sha256": "7091bf1dbe47f23453581bba4c213fce68c4d8c00f2d8906c5fbfd189182cd65"
+    },
+    "m4_daily_dataset.ts": {
+      "path": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\shujuji\\m4_daily_dataset.ts",
+      "size_bytes": 76262290,
+      "sha256": "d4d70b66ab4685a493f201bfff311c5495bf34972c206a1add0027d6d2a57d38"
+    },
+    "m4_hourly_dataset.ts": {
+      "path": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\shujuji\\m4_hourly_dataset.ts",
+      "size_bytes": 1688095,
+      "sha256": "f3c0112e09ce616777ead9e57c9d85499ebab329d41a851b4edcec2944c92eb8"
+    }
+  }
+}

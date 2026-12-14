@@ -1,0 +1,31 @@
+{
+  "nonfinite_roundtrip_rows": 24,
+  "primary_success_rows": 23,
+  "primary_failure_rows": 1,
+  "status_counts": {
+    "ok": 23,
+    "nonfinite_forecast": 1
+  },
+  "transform_counts": {
+    "log": 6,
+    "boxcox": 6,
+    "log+difference": 6,
+    "log+seasonal_difference": 6
+  },
+  "dgp_counts": {
+    "stationary_ar2": 16,
+    "near_unit_root_99": 8
+  },
+  "rep_counts": {
+    "18": 16,
+    "20": 8
+  },
+  "model_counts": {
+    "mlp": 12,
+    "gru": 12
+  },
+  "horizon_counts": {
+    "24": 16,
+    "12": 8
+  }
+}

@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Track / model & $h$ & Mismatched $-$ matched sMAPE \\
+\midrule
+Classical & all & 0.0046 \\
+GRU & 4 & 0.0162 \\
+GRU & 12 & 0.0246 \\
+GRU & 24 & 0.0184 \\
+MLP & 4 & 0.0170 \\
+MLP & 12 & 0.0197 \\
+MLP & 24 & 0.0329 \\
+\bottomrule
+\end{tabular}
+\caption{Secondary sMAPE contrast in the direction mismatched minus matched. Positive values mean the mismatched group has higher sMAPE.}
+\end{table}

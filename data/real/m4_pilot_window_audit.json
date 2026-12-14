@@ -1,0 +1,32 @@
+{
+  "series": 60,
+  "windows": 1440,
+  "ok_windows": 1440,
+  "status_counts": {
+    "ok": 1440
+  },
+  "by_frequency": {
+    "daily": 480,
+    "hourly": 480,
+    "monthly": 480
+  },
+  "by_horizon": {
+    "6": 160,
+    "7": 160,
+    "12": 160,
+    "14": 160,
+    "18": 160,
+    "24": 160,
+    "28": 160,
+    "48": 160,
+    "96": 160
+  },
+  "train_length_mean": 160.0,
+  "train_length_min": 120,
+  "train_length_max": 240,
+  "zero_mase_denominator": 0,
+  "all_train_positive": true,
+  "all_test_positive": true,
+  "min_mase_denominator": 0.6334728033472803,
+  "max_mase_denominator": 2256.3025210084033
+}

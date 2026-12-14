@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Model & $h$ & Fixed-DGP stratified bootstrap & DGP-cluster sensitivity \\
+\midrule
+GRU & 4 & 0.979 [0.909, 1.049] & [0.476, 1.531] \\
+GRU & 12 & 1.586 [1.490, 1.683] & [0.754, 2.482] \\
+GRU & 24 & 1.073 [0.879, 1.262] & [-0.016, 2.177] \\
+MLP & 4 & 0.775 [0.703, 0.848] & [0.452, 1.128] \\
+MLP & 12 & 0.938 [0.826, 1.048] & [0.501, 1.466] \\
+MLP & 24 & 2.386 [2.191, 2.584] & [0.632, 4.574] \\
+\bottomrule
+\end{tabular}
+\caption{Deep-track primary effects under fixed-DGP and DGP-cluster resampling. Both exclude the no-processing identity from the mismatched group.}
+\end{table}

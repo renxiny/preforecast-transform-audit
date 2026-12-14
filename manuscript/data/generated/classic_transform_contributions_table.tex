@@ -1,0 +1,18 @@
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{Classical-track transform contributions to the cell-weighted MASE gap. Net contribution is the weighted mismatched component minus the weighted matched component; components sum to the cell-weighted gap.} \\
+\toprule
+Transformation & $n_{\mathrm{mat}}$ & $n_{\mathrm{mis}}$ & $\bar{\Delta}_{\mathrm{mat}}$ & $\bar{\Delta}_{\mathrm{mis}}$ & Net \\
+\midrule
+\endhead
+\code{log+difference} & 0 & 8,100 & -- & 0.310 & 0.272 \\
+\code{log+seasonal\_difference} & 0 & 8,100 & -- & 0.190 & 0.258 \\
+\code{none} & 0 & 8,100 & -- & 0.000 & 0.236 \\
+\code{seasonal\_difference} & 900 & 7,199 & -2.538 & 0.121 & 0.153 \\
+\code{log} & 900 & 7,200 & 0.029 & 0.292 & 0.151 \\
+\code{fractional\_difference} & 900 & 7,200 & 0.025 & 0.088 & 0.149 \\
+\code{boxcox} & 899 & 7,191 & 0.022 & 0.260 & 0.148 \\
+\code{stl\_detrend} & 1,350 & 6,750 & -0.870 & -0.051 & -0.057 \\
+\code{difference} & 2,250 & 5,850 & 0.027 & 0.069 & -0.383 \\
+\code{linear\_detrend} & 3,600 & 4,500 & -0.301 & 0.027 & -0.557 \\
+\bottomrule
+\end{longtable}

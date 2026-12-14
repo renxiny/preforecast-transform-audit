@@ -1,0 +1,171 @@
+{
+  "created_at": "2026-12-08T17:33:28.280970+08:00",
+  "inventory_rows": 52641,
+  "inventory_by_frequency": {
+    "monthly": 48000,
+    "daily": 4227,
+    "hourly": 414
+  },
+  "eligible_by_frequency": {
+    "monthly": 16763,
+    "daily": 3043,
+    "hourly": 245
+  },
+  "primary_sample_by_frequency": {
+    "hourly": 245,
+    "monthly": 120,
+    "daily": 120
+  },
+  "pilot_sample_by_frequency": {
+    "monthly": 20,
+    "daily": 20,
+    "hourly": 20
+  },
+  "primary_sample_by_category": {
+    "daily|Demographic": 1,
+    "daily|Finance": 56,
+    "daily|Industry": 4,
+    "daily|Macro": 3,
+    "daily|Micro": 53,
+    "daily|Other": 3,
+    "hourly|Other": 245,
+    "monthly|Demographic": 26,
+    "monthly|Finance": 15,
+    "monthly|Industry": 19,
+    "monthly|Macro": 33,
+    "monthly|Micro": 26,
+    "monthly|Other": 1
+  },
+  "sample_allocation": [
+    {
+      "frequency": "monthly",
+      "category": "Macro",
+      "eligible": 4595,
+      "selected": 33
+    },
+    {
+      "frequency": "monthly",
+      "category": "Micro",
+      "eligible": 3714,
+      "selected": 26
+    },
+    {
+      "frequency": "monthly",
+      "category": "Demographic",
+      "eligible": 3707,
+      "selected": 26
+    },
+    {
+      "frequency": "monthly",
+      "category": "Industry",
+      "eligible": 2636,
+      "selected": 19
+    },
+    {
+      "frequency": "monthly",
+      "category": "Finance",
+      "eligible": 2061,
+      "selected": 15
+    },
+    {
+      "frequency": "monthly",
+      "category": "Other",
+      "eligible": 50,
+      "selected": 1
+    },
+    {
+      "frequency": "daily",
+      "category": "Finance",
+      "eligible": 1414,
+      "selected": 56
+    },
+    {
+      "frequency": "daily",
+      "category": "Micro",
+      "eligible": 1336,
+      "selected": 53
+    },
+    {
+      "frequency": "daily",
+      "category": "Industry",
+      "eligible": 114,
+      "selected": 4
+    },
+    {
+      "frequency": "daily",
+      "category": "Macro",
+      "eligible": 86,
+      "selected": 3
+    },
+    {
+      "frequency": "daily",
+      "category": "Other",
+      "eligible": 83,
+      "selected": 3
+    },
+    {
+      "frequency": "daily",
+      "category": "Demographic",
+      "eligible": 10,
+      "selected": 1
+    },
+    {
+      "frequency": "hourly",
+      "category": "Other",
+      "eligible": 245,
+      "selected": 245
+    }
+  ],
+  "decisions": {
+    "claim": "internal rolling-origin external validation on M4 training series; not official M4 test",
+    "primary_horizons": {
+      "monthly": [
+        6,
+        12,
+        18
+      ],
+      "daily": [
+        7,
+        14,
+        28
+      ],
+      "hourly": [
+        24,
+        48,
+        96
+      ]
+    },
+    "min_length": {
+      "monthly": 300,
+      "daily": 400,
+      "hourly": 1008
+    },
+    "train_length": {
+      "monthly": 120,
+      "daily": 120,
+      "hourly": 240
+    },
+    "min_origins": 8,
+    "max_origins": 8,
+    "seed": 20261208,
+    "daily_seasonal_period_primary": 7,
+    "daily_seasonal_period_sensitivity": 365,
+    "hourly_h96_rule": "fixed train length 240 and K=8; only the 245 series of length 1008 enter the primary sample",
+    "domain_rule": "stratified proportional with minimum one per available category; domain claims are descriptive, not inferential",
+    "daily_filter_rule": "select M4id prefix D or SP == Daily; do not select Frequency == 1 alone",
+    "log_boxcox_rule": "base M4 series are all positive in these files; injection may make values nonpositive, so applicability must be evaluated after injection"
+  },
+  "date_alignment_failures": 0,
+  "all_positive_by_frequency": {
+    "daily": true,
+    "hourly": true,
+    "monthly": true
+  },
+  "files": {
+    "inventory": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\m4_series_inventory.csv",
+    "primary_sample": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\m4_primary_sample.csv",
+    "pilot_sample": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\m4_pilot_sample.csv",
+    "allocation": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\m4_sample_allocation.csv",
+    "source_manifest": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\m4_source_manifest.json"
+  }
+}

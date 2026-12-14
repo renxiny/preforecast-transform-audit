@@ -1,0 +1,30 @@
+{
+  "grid_cells": 32400,
+  "primary_success": 32395,
+  "primary_failures": 5,
+  "primary_failure_reasons": {
+    "nonfinite_after_inverse_transform": 5
+  },
+  "primary_failure_transforms": {
+    "boxcox": 5
+  },
+  "roundtrip_anomalies": 24,
+  "restoration_only_failures": 23,
+  "audit_failures_overlapping_primary": 1,
+  "composite_success": 32372,
+  "composite_failure": 28,
+  "restoration_anomaly_dgp_counts": {
+    "stationary_ar2": 16,
+    "near_unit_root_99": 8
+  },
+  "restoration_anomaly_transform_counts": {
+    "log": 6,
+    "boxcox": 6,
+    "log+difference": 6,
+    "log+seasonal_difference": 6
+  },
+  "restoration_anomaly_rep_counts": {
+    "18": 16,
+    "20": 8
+  }
+}

@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.15em}
+\onehalfspacing
+\setlength{\emergencystretch}{3em}
+\sloppy
+\hbadness=10000
+\vbadness=10000
+\newcommand{\code}[1]{\texttt{#1}}
+\newenvironment{keyword}{\par\noindent\textbf{Keywords: }}{\par}
+\newcommand{\MASE}{\mathrm{MASE}}
+\newcommand{\sMAPE}{\mathrm{sMAPE}}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{
+  pdftitle={Mean-Improving but Cellwise Unreliable: A Selection-Risk and Restoration Audit of Time-Series Preprocessing},
+  pdfauthor={Xinyuan Ren},
+  pdfsubject={Selection-risk and restoration-valid audit of time-series preprocessing},
+  pdfkeywords={time-series preprocessing, selection risk, cellwise harm, restoration validity, forecasting}
+}
+\title{Mean-Improving but Cellwise Unreliable:\\[0.25em]A Selection-Risk and Restoration Audit of Time-Series Preprocessing}
+\author{Xinyuan Ren\\[0.4em]\small School of Computer and Information Engineering\\Henan University of Economics and Law, Zhengzhou, China}
+\date{}
+
+\begin{document}
+\maketitle
+\input{titlepage.tex}
+\input{body.tex}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

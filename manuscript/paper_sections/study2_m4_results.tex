@@ -1,0 +1,27 @@
+The M4 block is used as an external descriptive corpus, not as an official M4 test, an OWA reconstruction, or a leaderboard. The sample contains 485 series: 120 Monthly, 120 Daily, and 245 Hourly. Training lengths are 120, 120, and 240 observations; seasonal periods are 12, 7, and 24; and each horizon uses eight non-overlapping test origins. The grid contains 582,000 model--processing cells. Its role is to test whether the restoration-valid and selection-risk distinctions remain visible in observed series, not to compete on M4 coverage or model count.
+
+Restoration is the first external check. For Box--Cox, the primary success rate is 85.17\% and the restoration-valid success rate is 79.38\%. Of the 49,571 Box--Cox cells that pass the primary endpoint, 3,370 (6.80\%) still fail restoration; across all 582,000 M4 model cells, the corresponding share is 0.58\%. The distinction matters because the conditional rate describes the cells that would otherwise be reported as successful, whereas the unconditional rate describes the full corpus. A finite transformed forecast therefore does not certify a usable original-scale forecast.
+
+\input{data/generated/m4_restoration_endpoint_table.tex}
+
+Selection risk is the second external check. Hourly matched transformations have a win rate of 68.30\% [66.74, 69.83] and a harm rate of 31.40\% [29.92, 32.90]. Daily matched transformations have a win rate of 44.43\% [43.54, 45.31] and a harm rate of 55.56\% [54.64, 56.44]. Monthly matched transformations have a win rate of 46.87\% [45.46, 48.30] and a harm rate of 53.10\% [51.67, 54.52]. The frequency-specific averages coexist with substantial within-frequency harm, which is the same mean-versus-cellwise distinction observed in the synthetic grid.
+
+The diagnostic map is also origin-dependent. Exact odd--even signature agreement is 39.86\% for Daily, 43.00\% for Monthly, and 74.40\% for Hourly; the corresponding Cohen's kappa values are 0.098, 0.308, and 0.486. The low Daily agreement does not imply that Daily series lack structure. It means that the same series can move among unit-root, stationary, and inconclusive classifications at different origins, so Daily matched evidence is map-conditional and carries selection risk.
+
+A series-cluster contrast makes the frequency heterogeneity explicit. The Hourly-minus-Daily matched-win difference is 0.213 [0.190, 0.236], and the Hourly-minus-Monthly difference is 0.253 [0.228, 0.279]. The frequencies differ in series composition, horizons, and sample sizes, so the contrast is descriptive rather than a causal frequency effect.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Frequency & Matched win [95\% CI] & Matched harm [95\% CI] & Signature $\kappa$\\
+\midrule
+Hourly  & 68.30\% [66.74, 69.83] & 31.40\% [29.92, 32.90] & 0.486\\
+Daily   & 44.43\% [43.54, 45.31] & 55.56\% [54.64, 56.44] & 0.098\\
+Monthly & 46.87\% [45.46, 48.30] & 53.10\% [51.67, 54.52] & 0.308\\
+\bottomrule
+\end{tabular}
+\caption{M4 external descriptive check. Matched win and harm are relative to no processing under the diagnostic map, with series-cluster bootstrap intervals and origins nested within series. Signature kappa compares odd and even origin classifications. The table is not a leaderboard and does not identify causal frequency effects.}
+\label{tab:m4-summary}
+\end{table}

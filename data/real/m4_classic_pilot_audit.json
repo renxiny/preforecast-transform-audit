@@ -1,0 +1,66 @@
+{
+  "created_at": "2026-12-08T19:45:37.124893+08:00",
+  "scope": "post-run audit of M4 classical pilot; no model training",
+  "decision": "GO_ARM2_CLASSIC_FULL_GRID",
+  "blockers": [],
+  "checks": {
+    "cells_expected": true,
+    "keys_unique": true,
+    "series_complete": true,
+    "frequency_balanced": true,
+    "frequency_horizon_balanced": true,
+    "transform_balanced": true,
+    "model_balanced": true,
+    "origins_complete": true,
+    "raw_checkpoints": true,
+    "raw_checkpoint_rows": true,
+    "raw_checkpoint_unique": true,
+    "raw_protocol": true,
+    "raw_matches_derived": true,
+    "primary_metrics_finite": true,
+    "primary_denominator_valid": true,
+    "primary_implies_fit_and_inverse": true,
+    "restoration_implies_primary": true,
+    "failure_table_complete": true,
+    "runtime_table_reproduced": true,
+    "manifest_hashes": true,
+    "model_fit_gate": true,
+    "primary_success_gate": true,
+    "runtime_budget": true
+  },
+  "raw_derived_max_relative_difference": 2.688992193090139e-16,
+  "success_rates": {
+    "model_fit": 0.9994305555555556,
+    "primary": 0.9858472222222222,
+    "restoration_valid": 0.9795694444444445
+  },
+  "failure_accounting": {
+    "primary_failures": 1019,
+    "restoration_only_failures": 452,
+    "failure_table_rows": 1471,
+    "mase_denominator_failures": 0
+  },
+  "runtime": {
+    "pilot_seconds": 2718.1227697998947,
+    "projected_full_grid_seconds": 26221.31947817415,
+    "projected_full_grid_hours": 7.283699855048376,
+    "budget_hours": 12.0
+  },
+  "warnings": {
+    "boxcox_restoration_failures": 1430,
+    "boxcox_restoration_failure_rate": 0.1986111111111111,
+    "fractional_arima_fit_failures": 41,
+    "extreme_mase_gt_1e6": 50,
+    "extreme_mase_gt_1e12": 33,
+    "max_success_MASE": 1.4664755990500362e+27,
+    "extreme_by_transform": {
+      "log+difference": 50
+    }
+  },
+  "output_hashes": {
+    "cells": "39ac62653105724fe61841f79425a1974005688c7fadd2615b108b72d863179b",
+    "runtime": "da9fc391af6e4fcbae60c69d1670e782ee4153a340113714a1bc6240e7b20ecc",
+    "failures": "db9e40a75f18b17e4f92464b683287fc58b6cdf982f05966c16a4f45c57353ec",
+    "summary": "532187e81fac2bc2cafbbb907bdfada14bce0bff4134bdb248425f33ef431c39"
+  }
+}

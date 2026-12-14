@@ -1,0 +1,87 @@
+{
+  "series_used": 484,
+  "minimum_matched_cells": 10,
+  "interpretation": "exploratory association; stability and benefit use overlapping origins and are not an independent causal test",
+  "rows": [
+    {
+      "predictor": "signature_agreement",
+      "stratum": "daily",
+      "n_series": 120,
+      "slope": -0.0067905643819691774,
+      "ci_low": -0.0735931139604226,
+      "ci_high": 0.06001198519648425,
+      "p_value": 0.8420806122866094,
+      "r_squared": 0.0002947132928197149
+    },
+    {
+      "predictor": "signature_agreement",
+      "stratum": "monthly",
+      "n_series": 120,
+      "slope": 0.07751477063853213,
+      "ci_low": 0.014506545748489266,
+      "ci_high": 0.140522995528575,
+      "p_value": 0.015899623704830796,
+      "r_squared": 0.04216659759372332
+    },
+    {
+      "predictor": "signature_agreement",
+      "stratum": "hourly",
+      "n_series": 244,
+      "slope": 0.21947567841068916,
+      "ci_low": 0.17081494077292364,
+      "ci_high": 0.2681364160484547,
+      "p_value": 9.565692313460858e-19,
+      "r_squared": 0.18693242063486348
+    },
+    {
+      "predictor": "signature_agreement",
+      "stratum": "pooled",
+      "n_series": 484,
+      "slope": 0.16183496884364246,
+      "ci_low": 0.12210520706307591,
+      "ci_high": 0.201564730624209,
+      "p_value": 1.4200480084810687e-15,
+      "r_squared": 0.6366618196207323
+    },
+    {
+      "predictor": "match_jaccard",
+      "stratum": "daily",
+      "n_series": 120,
+      "slope": 0.019822324721929546,
+      "ci_low": -0.06000915451052191,
+      "ci_high": 0.099653803954381,
+      "p_value": 0.6264970333761426,
+      "r_squared": 0.0023060225988876804
+    },
+    {
+      "predictor": "match_jaccard",
+      "stratum": "monthly",
+      "n_series": 120,
+      "slope": 0.21071873508633587,
+      "ci_low": 0.12892293873135258,
+      "ci_high": 0.29251453144131917,
+      "p_value": 4.437266224992904e-07,
+      "r_squared": 0.1713521400503759
+    },
+    {
+      "predictor": "match_jaccard",
+      "stratum": "hourly",
+      "n_series": 244,
+      "slope": 0.8793013487331778,
+      "ci_low": 0.7352756091876442,
+      "ci_high": 1.0233270882787113,
+      "p_value": 5.3606912730923706e-33,
+      "r_squared": 0.47224697172942554
+    },
+    {
+      "predictor": "match_jaccard",
+      "stratum": "pooled",
+      "n_series": 484,
+      "slope": 0.36449570547470594,
+      "ci_low": 0.2897992974613998,
+      "ci_high": 0.43919211348801207,
+      "p_value": 1.1326192419432961e-21,
+      "r_squared": 0.6700361354714279
+    }
+  ]
+}

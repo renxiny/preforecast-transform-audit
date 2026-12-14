@@ -1,0 +1,34 @@
+{
+  "created_at": "2026-12-08T19:49:48.021961+08:00",
+  "decision": "GO_ARM2_CLASSIC_FULL_GRID",
+  "files": {
+    "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\scripts\\audit_classic_pilot.py": {
+      "sha256": "9f3c9abeaef7e0a45433010d78f0e5779ee646f3cc8a39dbf2a1c2cf48e6295d",
+      "size_bytes": 11030
+    },
+    "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\m4_classic_pilot_audit.json": {
+      "sha256": "840d4303c9931591947cfba044e4af04f3821067822323c591c20b1d952cd6ee",
+      "size_bytes": 2278
+    },
+    "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\pilot_classic_cells.csv": {
+      "sha256": "39ac62653105724fe61841f79425a1974005688c7fadd2615b108b72d863179b",
+      "size_bytes": 18416117
+    },
+    "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\pilot_runtime.csv": {
+      "sha256": "da9fc391af6e4fcbae60c69d1670e782ee4153a340113714a1bc6240e7b20ecc",
+      "size_bytes": 69793
+    },
+    "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\pilot_failures.csv": {
+      "sha256": "db9e40a75f18b17e4f92464b683287fc58b6cdf982f05966c16a4f45c57353ec",
+      "size_bytes": 389508
+    },
+    "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\m4_classic_pilot_summary.json": {
+      "sha256": "532187e81fac2bc2cafbbb907bdfada14bce0bff4134bdb248425f33ef431c39",
+      "size_bytes": 5552
+    },
+    "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\reports\\real_data_pilot_audit.md": {
+      "sha256": "e3b9164559125da382a733b4d680fbbb610a039f678500825dbab35565d9e6c5",
+      "size_bytes": 4409
+    }
+  }
+}

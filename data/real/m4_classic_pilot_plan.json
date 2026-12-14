@@ -1,0 +1,71 @@
+{
+  "protocol_version": "m4-classic-pilot-k8-v1",
+  "pilot_series": 60,
+  "pilot_by_frequency": {
+    "monthly": 20,
+    "daily": 20,
+    "hourly": 20
+  },
+  "K": 8,
+  "horizons": {
+    "monthly": [
+      6,
+      12,
+      18
+    ],
+    "daily": [
+      7,
+      14,
+      28
+    ],
+    "hourly": [
+      24,
+      48,
+      96
+    ]
+  },
+  "train_length": {
+    "monthly": 120,
+    "daily": 120,
+    "hourly": 240
+  },
+  "transforms": [
+    "none",
+    "difference",
+    "seasonal_difference",
+    "fractional_difference",
+    "log",
+    "boxcox",
+    "linear_detrend",
+    "stl_detrend",
+    "log+difference",
+    "log+seasonal_difference"
+  ],
+  "models": [
+    "ar",
+    "arima",
+    "ets",
+    "ucm",
+    "gb"
+  ],
+  "cells_expected": 72000,
+  "cells_per_series": 1200,
+  "source_root": "D:\\xuexi\\yanjiusheng\\预印本复现\\src",
+  "pilot_file": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\m4_pilot_sample.csv",
+  "pilot_file_sha256": "4cbaad52e63777ea3c485d0ec41ffb2f831352096954ea174f0cf809082d2585",
+  "source_files": {
+    "transformations_fixed.py": {
+      "path": "D:\\xuexi\\yanjiusheng\\预印本复现\\src\\transformations_fixed.py",
+      "sha256": "582098d061d1a3a67bb5623dd9638e9719fb060514e4a8285591f3979c59c9d2"
+    },
+    "production_run.py": {
+      "path": "D:\\xuexi\\yanjiusheng\\预印本复现\\src\\production_run.py",
+      "sha256": "3965af2f6ad800359d10bf08d35cbdd9bc265933cc9e7e52a686aa59bdd26080"
+    }
+  },
+  "primary_endpoint": "finite original-scale forecast with successful inverse, finite MASE/sMAPE, and nonzero MASE denominator",
+  "restoration_endpoint": "primary success plus origin-aware exact-future round-trip within frozen tolerance",
+  "runtime_definition": "per-cell runtime is bank() training time divided equally across five models; transform fitting and metric computation are excluded",
+  "main_effect_reporting": false,
+  "training_executor": "user"
+}

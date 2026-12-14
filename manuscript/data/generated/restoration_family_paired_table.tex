@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Track & Comparison & BC-only failures & Alt-only failures & Median $\Delta$MASE & Win rate \\
+\midrule
+Classic & \code{boxcox\_bounded $-$ boxcox} & 1 & 8 & 0.000 & 49.04\% \\
+Classic & \code{yeojohnson $-$ boxcox} & 0 & 10 & -0.000 & 50.22\% \\
+Classic & \code{asinh $-$ boxcox} & 0 & 10 & 0.000 & 49.32\% \\
+Deep & \code{boxcox\_bounded $-$ boxcox} & 0 & 3 & -0.000 & 51.02\% \\
+Deep & \code{yeojohnson $-$ boxcox} & 0 & 6 & 0.000 & 47.74\% \\
+Deep & \code{asinh $-$ boxcox} & 0 & 6 & 0.006 & 43.78\% \\
+\bottomrule
+\end{tabular}
+\caption{Paired comparison against unrestricted Box--Cox. $\Delta$MASE is alternative minus Box--Cox; negative values favour the alternative.}
+\label{tab:restoration-paired}
+\end{table}

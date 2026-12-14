@@ -1,0 +1,27 @@
+\begin{longtable}{@{}p{0.24\linewidth}p{0.23\linewidth}rrp{0.12\linewidth}@{}}
+\caption{Deep-track held-out label map for all 18 DGPs. The three DGPs outside the primary family (baseline, stationary\_ar2, and level\_break) are shown for auditability but omitted from the 15-DGP primary concordance count.}\\
+\toprule
+DGP & Consensus transform & Support & Author share & Concordant\\
+\midrule
+\endhead
+arfima\_d20 & boxcox & 0.167 & 0.167 & False \\
+arfima\_d40 & stl\_detrend & 1.000 & 0.000 & False \\
+baseline & linear\_detrend & 0.500 & 0.167 & False \\
+deterministic\_seasonal & log & 0.333 & 0.167 & False \\
+increasing\_variance & boxcox & 0.667 & 0.667 & True \\
+level\_break & boxcox & 0.333 & 0.333 & False \\
+linear\_trend & linear\_detrend & 1.000 & 1.000 & True \\
+multiplicative\_variance & linear\_detrend & 1.000 & 1.000 & True \\
+near\_unit\_root\_90 & stl\_detrend & 0.333 & 0.167 & False \\
+near\_unit\_root\_95 & log+difference & 0.333 & 0.500 & True \\
+near\_unit\_root\_99 & log+difference & 0.833 & 0.167 & False \\
+quadratic\_trend & difference & 0.667 & 0.000 & False \\
+random\_walk & log+difference & 0.667 & 0.333 & False \\
+random\_walk\_drift & difference & 0.833 & 0.833 & True \\
+seasonal\_unit\_root & seasonal\_difference & 0.667 & 0.667 & True \\
+stationary\_ar2 & stl\_detrend & 0.500 & 0.167 & False \\
+trend\_break & stl\_detrend & 0.500 & 0.000 & False \\
+trend\_seasonal & stl\_detrend & 1.000 & 1.000 & True \\
+\bottomrule
+\end{longtable}
+

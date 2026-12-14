@@ -1,0 +1,89 @@
+{
+  "b1_rows": 420772,
+  "b2_pairs": 23280,
+  "b1": [
+    {
+      "frequency": "daily",
+      "matched": false,
+      "n": 62024,
+      "mean_delta": 34.5023586762426,
+      "winsor_mean_delta": 0.6951405874161947,
+      "median_delta": 0.12896368400303282,
+      "win_rate": 0.38941377531278215,
+      "harm_rate": 0.6104088739842641
+    },
+    {
+      "frequency": "daily",
+      "matched": true,
+      "n": 39332,
+      "mean_delta": 2.4967955108544264,
+      "winsor_mean_delta": 0.4000540933788641,
+      "median_delta": 0.02697740738999116,
+      "win_rate": 0.444269297264314,
+      "harm_rate": 0.5556290043730296
+    },
+    {
+      "frequency": "hourly",
+      "matched": false,
+      "n": 116684,
+      "mean_delta": 7.263600318879271e+95,
+      "winsor_mean_delta": 0.6670699577479261,
+      "median_delta": 0.06363575477067762,
+      "win_rate": 0.41512118199581777,
+      "harm_rate": 0.5848188269171437
+    },
+    {
+      "frequency": "hourly",
+      "matched": true,
+      "n": 99061,
+      "mean_delta": 8.419558886022144e+19,
+      "winsor_mean_delta": -3.130788277517367,
+      "median_delta": -0.10267489464410251,
+      "win_rate": 0.6829529279938623,
+      "harm_rate": 0.3140085401924067
+    },
+    {
+      "frequency": "monthly",
+      "matched": false,
+      "n": 58450,
+      "mean_delta": 10.106801380024953,
+      "winsor_mean_delta": 0.28046013648086887,
+      "median_delta": 0.005639081427835091,
+      "win_rate": 0.45421727972626175,
+      "harm_rate": 0.5451497005988024
+    },
+    {
+      "frequency": "monthly",
+      "matched": true,
+      "n": 45221,
+      "mean_delta": 10.629505390960816,
+      "winsor_mean_delta": 0.13399598179052064,
+      "median_delta": 0.013497459508479803,
+      "win_rate": 0.4686760575838659,
+      "harm_rate": 0.5309701244996794
+    }
+  ],
+  "b2": [
+    {
+      "frequency": "daily",
+      "pairs": 5760,
+      "signature_agreement": 0.39861111111111114,
+      "matched_set_jaccard": 0.6622106481481482,
+      "cohen_kappa": 0.09760268148856777
+    },
+    {
+      "frequency": "hourly",
+      "pairs": 11760,
+      "signature_agreement": 0.7439625850340136,
+      "matched_set_jaccard": 0.9492630385487527,
+      "cohen_kappa": 0.4858145564885248
+    },
+    {
+      "frequency": "monthly",
+      "pairs": 5760,
+      "signature_agreement": 0.4300347222222222,
+      "matched_set_jaccard": 0.7138599537037037,
+      "cohen_kappa": 0.30849999473423706
+    }
+  ]
+}

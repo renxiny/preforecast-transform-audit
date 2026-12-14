@@ -1,0 +1,14 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Track & DGPs & Concordant & Share & Selected $\Delta$MASE & Win rate\\
+\midrule
+Classic & 18 & 7 & 38.9\% & -0.697 & 50.1\% \\
+Deep & 15 & 7 & 46.7\% & -1.848 & 67.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Agreement between the frozen author map and held-out cellwise selections. A DGP is counted as concordant when at least 40\% of its model--horizon cells select an author-matched transformation on replications 0--14. Selected $\Delta$MASE and win rate are evaluated only on replications 15--29; negative $\Delta$MASE favours the selected transformation over no processing.}
+\label{tab:label-agreement}
+\end{table}

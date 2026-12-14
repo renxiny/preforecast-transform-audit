@@ -1,0 +1,10 @@
+dgp,transform,model,horizon,status,n
+increasing_variance,boxcox,ucm,24,nonfinite_forecast,1
+near_unit_root_90,boxcox,ucm,12,nonfinite_forecast,1
+near_unit_root_95,boxcox,ucm,24,nonfinite_forecast,1
+near_unit_root_99,boxcox,ar,24,nonfinite_forecast,1
+near_unit_root_99,boxcox,ets,24,nonfinite_forecast,1
+near_unit_root_99,boxcox,ucm,24,nonfinite_forecast,1
+random_walk,boxcox,ucm,12,nonfinite_forecast,1
+random_walk,boxcox,ucm,24,nonfinite_forecast,3
+trend_break,seasonal_difference,arima,12,model_fit_failed,1

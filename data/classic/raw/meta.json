@@ -1,0 +1,61 @@
+{
+  "argv": [
+    "--reps",
+    "30",
+    "--seed-mode",
+    "new",
+    "--out",
+    "fuxian/output/raw/",
+    "--verbose-dgp"
+  ],
+  "seed_mode": "new",
+  "reps": 30,
+  "dgps": [
+    "baseline",
+    "stationary_ar2",
+    "linear_trend",
+    "quadratic_trend",
+    "trend_seasonal",
+    "random_walk",
+    "random_walk_drift",
+    "near_unit_root_90",
+    "near_unit_root_95",
+    "near_unit_root_99",
+    "arfima_d20",
+    "arfima_d40",
+    "seasonal_unit_root",
+    "deterministic_seasonal",
+    "level_break",
+    "trend_break",
+    "increasing_variance",
+    "multiplicative_variance"
+  ],
+  "transforms": [
+    "none",
+    "difference",
+    "seasonal_difference",
+    "fractional_difference",
+    "log",
+    "boxcox",
+    "linear_detrend",
+    "stl_detrend",
+    "log+difference",
+    "log+seasonal_difference"
+  ],
+  "models": [
+    "ar",
+    "arima",
+    "ets",
+    "ucm",
+    "gb"
+  ],
+  "horizons": [
+    4,
+    12,
+    24
+  ],
+  "pkg_versions_hash": "698790126ffe7de0",
+  "OMP_NUM_THREADS": null,
+  "elapsed_s": 4686.1,
+  "rows": 81000
+}

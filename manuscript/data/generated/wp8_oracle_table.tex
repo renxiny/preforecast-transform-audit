@@ -1,0 +1,15 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Track & No benefit & Author missed & Selector error & Median regret\\
+\midrule
+Classical & 10.7\% & 26.7\% & 35.1\% & 0.008 \\
+Deep & 5.6\% & 24.4\% & 24.4\% & 0.000 \\
+\bottomrule
+\end{tabular}
+\caption{Oracle-assisted descriptive diagnostics on the 15 DGPs with a non-empty author map, using replications 15--29. ``No benefit'' means every non-identity transformation had a nonnegative mean $\Delta$MASE in that cell. ``Author missed'' means at least one transformation helped but no author-matched transformation did. ``Selector error'' means the mean-selected held-out transformation was harmful although another transformation helped. These are diagnostic categories, not identified causal effects.}
+\label{tab:wp8-oracle}
+\end{table}
+

@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & $h$ & DGP & Seed main & DGP $\times$ seed & Replication & Residual\\
+\midrule
+GRU & 4 & 62.0\% & 0.10\% & 0.53\% & 22.9\% & 14.5\% \\
+GRU & 12 & 73.1\% & 0.02\% & 0.20\% & 21.9\% & 4.8\% \\
+GRU & 24 & 50.7\% & 0.15\% & 1.79\% & 25.7\% & 21.7\% \\
+MLP & 4 & 38.8\% & 0.04\% & 0.51\% & 45.5\% & 15.2\% \\
+MLP & 12 & 35.8\% & 0.01\% & 0.17\% & 55.0\% & 9.1\% \\
+MLP & 24 & 76.1\% & 0.04\% & 0.27\% & 13.4\% & 10.2\% \\
+\bottomrule
+\end{tabular}
+\caption{Balanced-design ANOVA variance partition of the matched-versus-mismatched effect within each deep model--horizon stratum. Seed main is the offset main effect; DGP $\times$ seed is the DGP--offset interaction; replication is nested within DGP; residual is the offset--replication interaction. Shares sum to 100\% within each row.}
+\label{tab:variance-partition}
+\end{table}

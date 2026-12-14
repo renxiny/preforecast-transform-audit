@@ -1,0 +1,147 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Classical pre-forecast transformations are used to remove or weaken trends, unit roots, changing variance, seasonal means, and structural breaks. The distinction between stochastic and deterministic trends is consequential for representation and forecasting \citep{Ryan_2025_StochDetTrend}. Transformations are attractive because they are transparent, inexpensive, and reversible in principle. Benchmark and model studies also show that evaluation protocol and implementation choices can change rankings, while an end-to-end gain need not identify the contribution of the nominal transformation \citep{CSURClassic2026,TKDE2026,Qiu_2024_TFB,Zeng_2023_TransformersEffective,Kreuzer_2025_UnpackTrend}. The average end-to-end gain of a transformation is nevertheless not a sufficient evaluation object. It combines the transformation with the forecasting model, the candidate set from which the transformation was chosen, the label source that defines a match, and the numerical map used to restore the forecast. The central question of this paper is therefore not whether preprocessing can improve an average score, but whether a validation-selected transformation remains reliable cell by cell and valid after restoration.
+
+The paper makes three linked contributions. First, it treats restoration as an independent endpoint. A finite forecast in transformed coordinates is not the same object as a finite and valid forecast on the original scale, so every endpoint is evaluated both before and after the inverse map. Second, it treats selection as a risk-allocation problem. Validation selection can lower mean error while still causing harm in a substantial share of evaluation cells; the paper reports win, harm, tie, and better-than-prior rates rather than a mean alone. Third, it treats candidate-set composition and label source as part of the estimand. The author map is a theoretical prior, held-out selection is an empirical rule, and the cross-fitted reference is a descriptive benchmark rather than a true oracle. Removing one transformation family can therefore change the matched--mismatched contrast even when the forecasting protocol is unchanged.
+
+The scope is deliberately bounded. The primary evidence comes from a fixed synthetic factorial design and a fixed external rolling-origin corpus. The paper does not estimate a complete boundary function over sample length, seasonal period, or frequency, and it does not compete with large-scale preprocessing benchmarks on model count or M4 coverage. A four-data-generating-process bridge in the supplement is used only as a secondary directional probe. The contribution is a selection-risk and restoration-valid audit of the tested preprocessing grid.
+
+\section{Related Work and Positioning}
+\label{sec:related}
+
+A validation phase is already an established tool for choosing among nonstationary time-series transformations. \citet{Salles2019TransformReview} compare transformation methods experimentally and show that validation can help identify a suitable transformation. The present paper therefore does not claim validation selection as a new method, and it does not treat a favorable average forecast as new evidence that a suitable transformation exists. It asks what remains after validation selection is exposed to cellwise harm and to restoration validity.
+
+Preprocessing bias at benchmark scale has also been demonstrated. \citet{Padilha2026PreprocessingBias} evaluate 11 forecasting models and 16 reversible preprocessing pipelines on approximately 29,000 M4 series, formalize structural preprocessing bias, and report per-series optimization potential of roughly 27\%--87\%. Those results establish that preprocessing is a major benchmark design variable. They do not make the restoration-valid endpoint redundant, and they do not answer whether a validation-selected gain survives in each evaluation cell. This paper is positioned after that evidence: it audits selection risk, candidate-set dependence, and restoration validity instead of reproducing the scale or ranking objective of the prior benchmark.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.15\linewidth}p{0.31\linewidth}X@{}}
+\toprule
+Study & Main evidence & Positioning relative to this audit\\
+\midrule
+\citet{Salles2019TransformReview} & Experimental review of nonstationary transformation methods; validation helps choose a transformation & Establishes comparative evaluation and validation as diagnostics. We audit cellwise selection risk and restoration validity rather than claim validation novelty.\\
+\citet{Padilha2026PreprocessingBias} & 11 models, 16 reversible pipelines, about 29,000 M4 series; structural preprocessing bias and 27\%--87\% per-series potential & Establishes benchmark-level preprocessing potential. We ask whether potential survives an independent selection window, cellwise harm, candidate-set changes, and restoration.\\
+This paper & Classical transformation grids, cross-fitted descriptive references, and an external M4 corpus & Reports a harm frontier, candidate-set composition, label-source uncertainty, and a restoration-valid endpoint; M4 is not used as a leaderboard.\\
+\bottomrule
+\end{tabularx}
+\caption{Positioning against the two closest reference points. The comparison separates established benchmark findings from the selection-risk and restoration-valid contribution of this paper.}
+\label{tab:related-positioning}
+\end{table}
+
+\section{Experimental Design}
+\label{sec:design}
+
+\subsection{Evidence modules}
+\label{sec:design-grid}
+
+Table~\ref{tab:design-modules} summarizes the evidence used in the audit. The classical synthetic track crosses 18 data-generating processes (DGPs), ten transformations, five estimators, three horizons, and 30 replications, producing 81,000 cells. The deep track crosses the same DGPs and transformations with a two-layer GRU and a two-hidden-layer MLP. Its primary inference uses the 15 DGPs with a non-empty author-matched set, while the three remaining DGPs are retained for descriptive accounting. The initialization module repeats the 15-DGP deep grid at five offsets. The restoration-family module holds the synthetic protocol fixed while comparing unrestricted Box--Cox with bounded Box--Cox, Yeo--Johnson, and asinh. The M4 module provides an external rolling-origin corpus for descriptive restoration and selection-risk evidence.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.17\linewidth}p{0.39\linewidth}rX@{}}
+\toprule
+Module & Factors & Cells & Role in the audit\\
+\midrule
+Classical synthetic & 18 DGPs $\times$ 10 transforms $\times$ 5 models $\times$ 3 horizons $\times$ 30 reps & 81,000 & Primary cellwise selection-risk grid\\
+Deep synthetic & 18 DGPs $\times$ 10 transforms $\times$ 2 models $\times$ 3 horizons $\times$ 30 reps; 15-DGP primary inference & 32,400 & Cellwise reliability and restoration-valid endpoint\\
+Initialization & Five offsets of the 15-DGP deep grid & 135,000 & Descriptive initialization sensitivity\\
+Restoration family & Classical 8,100; deep 3,240 & 11,340 & Parameterization and numerical-support comparison\\
+M4 rolling origin & 485 series, three frequencies, ten transforms, $K=8$ origins per horizon & 582,000 & External descriptive restoration and selection check\\
+\bottomrule
+\end{tabularx}
+\caption{Evidence modules. The restoration-family module is a numerical endpoint audit, not a model-selection experiment. M4 is not an official M4 test or a leaderboard reconstruction.}
+\label{tab:design-modules}
+\end{table}
+
+The synthetic DGPs cover stationary, deterministic-trend, stochastic-trend, near-unit-root, fractional, seasonal, structural-break, and heteroskedastic structures. Each series has 220 observations and a seasonal period of 52. The deep lookback is fixed at 52. The model specifications are held fixed across transformations so that per-transform tuning does not become part of the treatment. The ten candidates are no processing, first difference, seasonal difference, fractional difference, log, Box--Cox, linear detrending, STL detrending, log plus first difference, and log plus seasonal difference. MASE is the primary metric and sMAPE is a secondary check; both are scored on the original scale after restoration.
+
+\subsection{Selection-risk design and label sources}
+\label{sec:design-selection}
+
+Selection uses replications 0--14 and evaluation uses replications 15--29. The author-prior policy chooses the best transformation within the frozen author-matched set, or no processing when the set is empty. The validation-selected policy chooses the transformation with the minimum validation mean MASE among all ten candidates. For every evaluation cell--replication pair, the selected policy is classified as a win, harm, or tie against no processing, and as better than, equal to, or worse than the author prior. The main reliability table reports win, harm, tie, and the better-than-prior rate. This separates an average improvement from cellwise dominance.
+
+The author map is a theoretical prior, not ground truth. To audit the map, we apply mean, median, and 5--95\% winsorized selection to the validation window and compare the resulting labels with the frozen map. A DGP is concordant when at least 40\% of its model--horizon cells select an author-matched transformation; the threshold is descriptive. Selection uncertainty is quantified by resampling the 15 validation replications within each cell, reselecting the transformation, and propagating the resulting map to the fixed evaluation window.
+
+The cross-fitted reference selects a transformation on the other fourteen evaluation replications and scores it only on the target replication. It is a descriptive benchmark, not an unbiased estimate of a deployable policy and not a true oracle. We also record whether a cell contains no beneficial non-identity transformation, whether a beneficial transformation lies outside the author-matched set, and whether the mean held-out selector misses an available benefit. These categories describe label-source risk and are not causal mapping-error estimates.
+
+Candidate-set composition is treated explicitly. The primary classical comparison excludes no processing from the mismatched group. We recompute the mismatched-minus-matched gap after excluding Box--Cox and after excluding the complete log/Box--Cox family. This sensitivity asks whether the matched--mismatched contrast is a property of the tested candidate set rather than a stable feature of the DGP label.
+
+\subsection{Endpoints and inference}
+\label{sec:design-inference}
+
+The conventional endpoint requires a finite restored point forecast with finite MASE and sMAPE. The restoration-valid endpoint additionally requires a finite round-trip audit value. A cell can therefore pass the conventional endpoint and fail restoration, which is why the two endpoints are reported separately. Point-forecast error and restoration validity are distinct evaluation layers.
+
+The deep six model--by--horizon effects form one protocol-frozen inference family. The effect is the DGP-equal mean of $\Delta_{\mathrm{mismatched}}-\Delta_{\mathrm{matched}}$, where $\Delta=\mathrm{MASE}_{\mathrm{transform}}-\mathrm{MASE}_{\mathrm{none}}$. Confidence intervals resample replications within each fixed DGP, and the six-effect family uses a Benjamini--Hochberg adjustment. Classical replication intervals and DGP-cluster intervals are reported as sensitivities. The label audit, initialization partition, restoration audit, and M4 results are descriptive or conditional; they do not create a new confirmatory family.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Restoration defines a separate valid endpoint}
+\label{sec:results-restoration}
+
+A forecast can be finite in transformed coordinates and invalid after restoration. In the deep grid, 32,395 of 32,400 cells pass the conventional finite-metric endpoint, but 23 additional cells fail the round-trip audit after passing that endpoint. Together with the five primary failures, the restoration-valid endpoint contains 32,372 successes (Table~\ref{tab:restoration}). The 23 restoration-only failures are therefore invisible under a conventional endpoint that checks only the transformed forecast or its immediate original-scale metric.
+
+\input{data/generated/restoration_table.tex}
+
+The deep restoration anomalies concentrate in \code{stationary\_ar2} at replication 18 (16 records) and \code{near\_unit\_root\_99} at replication 20 (8 records), across log, Box--Cox, and their differenced compositions. This pattern locates the observed failure in the interaction between the estimated inverse map and the training support rather than in a general model-fitting failure.
+
+The restoration-family comparison makes the endpoint actionable. Unrestricted Box--Cox produces 10/8,100 nonfinite restorations in the classical track and 6/3,240 in the deep track. Restricting the Box--Cox parameter to \([-1,1]\) reduces these counts to 3 and 3. Yeo--Johnson and asinh produce no nonfinite restorations in either track, while the paired median MASE differences against unrestricted Box--Cox are close to zero; the deep asinh median difference is 0.006. Family controls therefore locate the synthetic Box--Cox boundary in parameterization and numerical support (Table~\ref{tab:restoration-family}). The result is not that the family must fail, but that restoration validity is a separate, reportable endpoint.
+
+\input{data/generated/restoration_family_table.tex}
+
+\subsection{Mean improvement coexists with cellwise harm}
+\label{sec:results-harm}
+
+Matched transformations improve the average relative to no processing, but the effect is not uniform across cells. In the classical track, the matched-versus-none win rate is 51.75\% [50.59, 52.84], while the matched harm rate is 47.99\% [46.95, 49.10]. In the deep track, the corresponding win and harm rates are 63.77\% and 36.23\%. The six primary deep effects are all positive, with point estimates from 0.775 to 2.386. These results establish average harm avoidance within the tested grid, not a guarantee of conditional uplift in every cell.
+
+The validation-selected policy makes the distinction visible. It lowers mean $\Delta\MASE$ to \(-0.697\) [\(-0.729\), \(-0.667\)] in the classical track and \(-1.848\) [\(-1.980\), \(-1.715\)] in the deep track. The aggregate mean alone would suggest a reliable policy. The cell-level decomposition is more informative: win, harm, and tie rates against no processing are 50.12\%, 33.95\%, and 15.93\% for the classical track, and 66.96\%, 28.59\%, and 4.44\% for the deep track. The policy beats the author prior in only 39.0\% and 33.0\% of cell--replication pairs (Table~\ref{tab:policy-reliability}). Mean improvement is therefore compatible with absolute harm in roughly one third of classical selected evaluations and more than one quarter of deep selected evaluations.
+
+\input{data/generated/policy_reliability_table.tex}
+
+The initialization analysis supports a cautious reading of the mean effect. Across five offsets, all six deep effects retain the same sign, with offset means from 0.789 to 2.372. A balanced-design ANOVA attributes 0.01\%--0.15\% of the effect sum of squares to the initialization main effect and 0.17\%--1.79\% to the DGP-by-initialization interaction, while the offset-by-replication residual is 4.8\%--21.7\%. The direction is stable within this design, but cellwise and replication-level variation remains part of the result rather than a nuisance to be averaged away. The full variance partition is retained in the supplement.
+
+\subsection{Candidate composition and label source change the estimand}
+\label{sec:results-labels}
+
+The classical mismatched-minus-matched gap is 0.384 [0.270, 0.458] under the primary candidate set with identity excluded from the mismatched group. It falls to 0.299 [0.178, 0.380] after excluding Box--Cox and to 0.088 [-0.049, 0.181] after excluding the complete log/Box--Cox family. The matched--mismatched contrast is therefore composition-dependent: removing a transform family changes both the mean gap and whether its interval excludes zero. Candidate-set composition is part of the estimand, not an appendix detail.
+
+The held-out audit shows that the match map is not a hidden stable label. Mean selection reaches 7/18 concordant classical DGPs and 7/15 deep DGPs; median selection reaches 5/18 and 9/15; winsorized selection reaches 6/18 and 7/15 (Table~\ref{tab:wp8-label-selection}). The classical author-cell share has a 95\% selection-bootstrap interval of 23.0\%--33.3\%, and the deep share is 35.6\%--50.0\%. Cell-level selection is also only moderately stable: the mean probability of choosing the modal transformation is 0.634 classically and 0.677 for the deep grid.
+
+\input{data/generated/wp8_label_selection_table.tex}
+
+The oracle-assisted categories locate the source of disagreement without turning it into a new hypothesis test. Among the 15 DGPs with a non-empty author map, the author-matched set misses an available beneficial transformation in 60/225 classical cells (26.7\%) and 22/90 deep cells (24.4\%). The mean held-out selector misses an available benefit in 79/225 classical cells (35.1\%) and 22/90 deep cells (24.4\%). The cross-fitted non-identity comparison yields $\Delta\MASE=-0.698$ classically and \(-1.861\) for the deep grid, compared with \(-0.615\) and \(-1.612\) under the author-matched candidate set. The author prior carries useful information, while neither the author map nor the cross-fitted reference is an unrestricted ground truth.
+
+\subsection{M4 provides an external restoration and selection check}
+\label{sec:results-m4}
+
+\input{paper_sections/study2_m4_section.tex}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Restoration is an independent numerical layer}
+\label{sec:discussion-restoration}
+
+Restoration is not neutral post-processing. The transform--inverse map can fail outside the training support, and the failure can occur after the model has produced a finite transformed forecast. The deep endpoint audit exhibits this separation directly, and the M4 corpus provides the same evidence in observed series. Family controls further show that the failure is sensitive to parameterization and numerical support: bounded Box--Cox, Yeo--Johnson, and asinh change the observed failure count without a wholesale change in median forecast error. The practical consequence is that transformed-scale accuracy and original-scale validity should be reported as separate endpoints whenever a benchmark claims a usable forecast.
+
+\subsection{Mean improvement is not cellwise dominance}
+\label{sec:discussion-selection}
+
+Validation selection is useful because it improves the average, but an average improvement can coexist with substantial absolute harm and with a low rate of improvement over a strong prior. The harm frontier is therefore a more informative object than the mean gain alone. A policy that reduces mean error through a minority of large improvements should not be described as uniformly reliable. The supplementary representation probe is consistent with this reading: RevIN \citep{Kim_2022_RevIN} reduces the median matched gap by 0.448--1.021 on four DGPs, while all three four-DGP cluster intervals include zero. That probe indicates representation dependence, but it is not a general architecture conclusion and does not replace the cellwise audit.
+
+\subsection{Candidate composition and label source define the estimand}
+\label{sec:discussion-label}
+
+A preprocessing claim is only as well defined as its candidate set and label source. A broad author map makes the matched group more heterogeneous, while a narrow map moves plausible operations into the mismatched group. Held-out selection changes the map and introduces sampling uncertainty; the cross-fitted reference provides a useful descriptive comparator but not an unbiased potential outcome. The large change in the classical gap after removing the log/Box--Cox family shows that the comparison is tied to the candidate composition. A credible result must therefore report the matched set, the selection rule, the evaluation window, and the restoration endpoint together. These mechanisms are tested on the fixed synthetic grid and the external descriptive corpus; within that scope, they define a preprocessing audit rather than a leaderboard replacement.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A finite transformed forecast is not a valid restored forecast. In the tested deep grid, 23 cells pass the conventional endpoint and fail restoration, and the M4 Box--Cox evidence shows the same separation in observed series. Restoration therefore belongs inside the evaluation protocol, not after it.
+
+A mean improvement is not cellwise dominance. Validation selection lowers mean MASE, yet harm remains 33.95\% in the classical track and 28.59\% in the deep track, while the policy beats the author prior in only 39.0\% and 33.0\% of cell--replication pairs. Preprocessing should be reported with a harm frontier rather than a mean alone.
+
+Finally, a preprocessing claim must name its candidate set, label source, selection rule, and restoration endpoint. Candidate composition changes the matched--mismatched gap, the author and held-out maps are not ground truth, and finite transformed forecasts do not certify original-scale validity. Under these conditions, the paper's contribution is a reproducible selection-risk and restoration-valid audit of time-series preprocessing.

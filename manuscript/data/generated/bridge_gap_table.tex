@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Bridge & $h$ & Baseline median gap & Bridge median gap & Median attenuation & 95\% CI\\
+\midrule
+Auto-ARIMA & 4 & 0.127 & 0.049 & 0.078 & [0.001, 0.174] \\
+Auto-ARIMA & 12 & 0.112 & 0.077 & 0.036 & [-0.032, 0.080] \\
+Auto-ARIMA & 24 & 0.188 & 0.084 & 0.104 & [-0.121, 0.280] \\
+GRU+RevIN & 4 & 0.590 & 0.142 & 0.448 & [-0.029, 1.060] \\
+GRU+RevIN & 12 & 1.085 & 0.107 & 0.978 & [-0.069, 2.669] \\
+GRU+RevIN & 24 & 1.199 & 0.178 & 1.021 & [-0.091, 2.255] \\
+\bottomrule
+\end{tabular}
+\caption{Representation bridge on the four-DGP subset, using median MASE gaps to avoid domination by a single extreme cell. Gap is mismatched minus matched; attenuation is baseline gap minus bridge gap. Positive attenuation indicates that the stronger representation absorbs part of the matching benefit. Intervals use a four-DGP cluster bootstrap and are descriptive.}
+\label{tab:bridge-gap}
+\end{table}

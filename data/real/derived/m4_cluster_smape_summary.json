@@ -1,0 +1,11 @@
+{
+  "bootstrap_draws": 10000,
+  "rows_used": 514942,
+  "diagnostic_clear_rows": 420772,
+  "cluster_rows": 24,
+  "outputs": [
+    "m4_cluster_ci.csv",
+    "m4_smape_by_transform.csv",
+    "m4_smape_matched.csv"
+  ]
+}

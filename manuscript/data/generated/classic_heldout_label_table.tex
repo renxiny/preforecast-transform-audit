@@ -1,0 +1,26 @@
+\begin{longtable}{@{}p{0.24\linewidth}p{0.23\linewidth}rrp{0.12\linewidth}@{}}
+\caption{Classical-track held-out label map. Support is the share of model--horizon cells selecting the consensus transformation. Author share is the share selecting an author-matched transformation.}\\
+\toprule
+DGP & Consensus transform & Support & Author share & Concordant\\
+\midrule
+\endhead
+arfima\_d20 & stl\_detrend & 0.267 & 0.267 & False \\
+arfima\_d40 & stl\_detrend & 0.400 & 0.000 & False \\
+baseline & none & 0.400 & 0.400 & True \\
+deterministic\_seasonal & seasonal\_difference & 0.733 & 0.733 & True \\
+increasing\_variance & boxcox & 0.467 & 0.533 & True \\
+level\_break & log & 0.333 & 0.133 & False \\
+linear\_trend & linear\_detrend & 0.400 & 0.533 & True \\
+multiplicative\_variance & linear\_detrend & 0.600 & 0.600 & True \\
+near\_unit\_root\_90 & stl\_detrend & 0.267 & 0.133 & False \\
+near\_unit\_root\_95 & stl\_detrend & 0.467 & 0.000 & False \\
+near\_unit\_root\_99 & difference & 0.467 & 0.467 & True \\
+quadratic\_trend & difference & 0.467 & 0.000 & False \\
+random\_walk & difference & 0.267 & 0.267 & False \\
+random\_walk\_drift & stl\_detrend & 0.267 & 0.133 & False \\
+seasonal\_unit\_root & seasonal\_difference & 0.933 & 0.933 & True \\
+stationary\_ar2 & log & 0.533 & 0.067 & False \\
+trend\_break & stl\_detrend & 0.533 & 0.000 & False \\
+trend\_seasonal & seasonal\_difference & 0.933 & 0.067 & False \\
+\bottomrule
+\end{longtable}

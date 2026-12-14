@@ -1,0 +1,197 @@
+{
+  "created_at": "2026-12-08T17:54:17.230067+08:00",
+  "scope": "pilot preprocessing transform/inverse audit; no forecasting model training",
+  "pilot_series": 60,
+  "windows": 1440,
+  "transforms": [
+    "none",
+    "difference",
+    "seasonal_difference",
+    "fractional_difference",
+    "log",
+    "boxcox",
+    "linear_detrend",
+    "stl_detrend",
+    "log+difference",
+    "log+seasonal_difference"
+  ],
+  "cells": 14400,
+  "ok": 14213,
+  "failures": 187,
+  "status_counts": {
+    "ok": 14213,
+    "nonfinite_restored": 104,
+    "roundtrip_tolerance_failed": 83
+  },
+  "by_frequency": {
+    "monthly": {
+      "cells": 4800,
+      "ok": 4720,
+      "failures": 80,
+      "failure_rate": 0.016666666666666666,
+      "runtime_s_total": 0.2975038999829849
+    },
+    "daily": {
+      "cells": 4800,
+      "ok": 4693,
+      "failures": 107,
+      "failure_rate": 0.022291666666666668,
+      "runtime_s_total": 0.3036799999763389
+    },
+    "hourly": {
+      "cells": 4800,
+      "ok": 4800,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "runtime_s_total": 0.5479513999798655
+    }
+  },
+  "by_transform": {
+    "none": {
+      "cells": 1440,
+      "ok": 1440,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "fit_success": 1440,
+      "inverse_success": 1440,
+      "runtime_s_total": 0.04228689997580659,
+      "runtime_s_p50": 2.8200000087963417e-05,
+      "runtime_s_p95": 3.589999960240675e-05,
+      "max_rel_roundtrip_error": 0.0
+    },
+    "difference": {
+      "cells": 1440,
+      "ok": 1440,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "fit_success": 1440,
+      "inverse_success": 1440,
+      "runtime_s_total": 0.047859299976153125,
+      "runtime_s_p50": 3.399999968678458e-05,
+      "runtime_s_p95": 3.950499972233956e-05,
+      "max_rel_roundtrip_error": 2.114894927298879e-16
+    },
+    "seasonal_difference": {
+      "cells": 1440,
+      "ok": 1440,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "fit_success": 1440,
+      "inverse_success": 1440,
+      "runtime_s_total": 0.04654809999556164,
+      "runtime_s_p50": 2.949999998236308e-05,
+      "runtime_s_p95": 5.230499991739634e-05,
+      "max_rel_roundtrip_error": 8.785690704916232e-16
+    },
+    "fractional_difference": {
+      "cells": 1440,
+      "ok": 1440,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "fit_success": 1440,
+      "inverse_success": 1440,
+      "runtime_s_total": 0.8372688999897946,
+      "runtime_s_p50": 0.0004328999998506333,
+      "runtime_s_p95": 0.0009812999996938743,
+      "max_rel_roundtrip_error": 2.7284841053187846e-13
+    },
+    "log": {
+      "cells": 1440,
+      "ok": 1440,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "fit_success": 1440,
+      "inverse_success": 1440,
+      "runtime_s_total": 0.02275480000207608,
+      "runtime_s_p50": 1.5300000086426735e-05,
+      "runtime_s_p95": 1.7605000311959878e-05,
+      "max_rel_roundtrip_error": 9.901186488974308e-14
+    },
+    "boxcox": {
+      "cells": 1440,
+      "ok": 1253,
+      "failures": 187,
+      "failure_rate": 0.12986111111111112,
+      "fit_success": 1440,
+      "inverse_success": 1336,
+      "runtime_s_total": 0.026040200010356784,
+      "runtime_s_p50": 1.720000000204891e-05,
+      "runtime_s_p95": 2.5505000394332452e-05,
+      "max_rel_roundtrip_error": 8.933327776833838e-07
+    },
+    "linear_detrend": {
+      "cells": 1440,
+      "ok": 1440,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "fit_success": 1440,
+      "inverse_success": 1440,
+      "runtime_s_total": 0.028228899995156098,
+      "runtime_s_p50": 1.919999976962572e-05,
+      "runtime_s_p95": 2.1605000711133467e-05,
+      "max_rel_roundtrip_error": 5.042034020888547e-16
+    },
+    "stl_detrend": {
+      "cells": 1440,
+      "ok": 1440,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "fit_success": 1440,
+      "inverse_success": 1440,
+      "runtime_s_total": 0.023737399993478903,
+      "runtime_s_p50": 1.6199999663513154e-05,
+      "runtime_s_p95": 1.700000029813964e-05,
+      "max_rel_roundtrip_error": 3.5819140652015558e-16
+    },
+    "log+difference": {
+      "cells": 1440,
+      "ok": 1440,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "fit_success": 1440,
+      "inverse_success": 1440,
+      "runtime_s_total": 0.034423200017954514,
+      "runtime_s_p50": 2.3399999918183312e-05,
+      "runtime_s_p95": 2.6200000320386607e-05,
+      "max_rel_roundtrip_error": 9.901186488974308e-14
+    },
+    "log+seasonal_difference": {
+      "cells": 1440,
+      "ok": 1440,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "fit_success": 1440,
+      "inverse_success": 1440,
+      "runtime_s_total": 0.03998759998285095,
+      "runtime_s_p50": 2.4400000256719068e-05,
+      "runtime_s_p95": 4.7900000026857015e-05,
+      "max_rel_roundtrip_error": 9.901186488974308e-14
+    }
+  },
+  "log_boxcox": {
+    "eligible_windows": 1440,
+    "total_windows": 1440,
+    "availability": 1.0,
+    "rule": "eligibility is concluded from all training values > 0; no imputation or offset classification is applied in this audit"
+  },
+  "boxcox_lambda": {
+    "count": 1440,
+    "min": -17.13318683374015,
+    "median": 0.4423510034391633,
+    "max": 19.47548929105624
+  },
+  "environment": {
+    "python_executable": "D:\\xuexi\\yanjiusheng\\预印本复现\\.venv\\Scripts\\python.exe",
+    "python_version": "3.12.0",
+    "numpy_version": "2.0.0",
+    "pandas_version": "2.2.2",
+    "scipy_version": "1.13.1",
+    "statsmodels_version": "0.14.2"
+  },
+  "source": {
+    "transform_source": "D:\\xuexi\\yanjiusheng\\预印本复现\\src\\transformations_fixed.py",
+    "transform_source_sha256": "582098d061d1a3a67bb5623dd9638e9719fb060514e4a8285591f3979c59c9d2"
+  },
+  "runtime_s_total": 28.45,
+  "output": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\pilot_transform_smoke.csv"
+}

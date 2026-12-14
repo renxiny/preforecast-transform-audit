@@ -1,0 +1,32 @@
+\begin{longtable}{@{}p{0.20\linewidth}p{0.08\linewidth}rrp{0.20\linewidth}p{0.12\linewidth}@{}}
+\caption{Non-finite round-trip audit records. Primary success indicates whether the cell passed the conventional finite-forecast endpoint.}\\
+\toprule
+DGP & Model & $h$ & Rep. & Transformation & Primary success\\
+\midrule
+\endhead
+near\_unit\_root\_99 & GRU & 24 & 20 & boxcox & True \\
+near\_unit\_root\_99 & GRU & 24 & 20 & log & True \\
+near\_unit\_root\_99 & GRU & 24 & 20 & log+difference & True \\
+near\_unit\_root\_99 & GRU & 24 & 20 & log+seasonal\_difference & True \\
+near\_unit\_root\_99 & MLP & 24 & 20 & boxcox & False \\
+near\_unit\_root\_99 & MLP & 24 & 20 & log & True \\
+near\_unit\_root\_99 & MLP & 24 & 20 & log+difference & True \\
+near\_unit\_root\_99 & MLP & 24 & 20 & log+seasonal\_difference & True \\
+stationary\_ar2 & GRU & 12 & 18 & boxcox & True \\
+stationary\_ar2 & GRU & 12 & 18 & log & True \\
+stationary\_ar2 & GRU & 12 & 18 & log+difference & True \\
+stationary\_ar2 & GRU & 12 & 18 & log+seasonal\_difference & True \\
+stationary\_ar2 & GRU & 24 & 18 & boxcox & True \\
+stationary\_ar2 & GRU & 24 & 18 & log & True \\
+stationary\_ar2 & GRU & 24 & 18 & log+difference & True \\
+stationary\_ar2 & GRU & 24 & 18 & log+seasonal\_difference & True \\
+stationary\_ar2 & MLP & 12 & 18 & boxcox & True \\
+stationary\_ar2 & MLP & 12 & 18 & log & True \\
+stationary\_ar2 & MLP & 12 & 18 & log+difference & True \\
+stationary\_ar2 & MLP & 12 & 18 & log+seasonal\_difference & True \\
+stationary\_ar2 & MLP & 24 & 18 & boxcox & True \\
+stationary\_ar2 & MLP & 24 & 18 & log & True \\
+stationary\_ar2 & MLP & 24 & 18 & log+difference & True \\
+stationary\_ar2 & MLP & 24 & 18 & log+seasonal\_difference & True \\
+\bottomrule
+\end{longtable}

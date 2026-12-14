@@ -1,0 +1,15 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & Replication bootstrap & DGP-cluster bootstrap \\
+\midrule
+\code{matched\_win\_rate} & 51.75\% [50.59, 52.84] & 51.75\% [46.22, 58.57] \\
+\code{mismatched\_win\_rate}, excluding identity & 38.37\% [37.78, 38.95] & 38.37\% [35.37, 41.60] \\
+\code{mismatched\_win\_rate}, full set including identity & 33.94\% [33.43, 34.46] & 33.94\% [31.30, 36.76] \\
+\bottomrule
+\end{tabular}
+\caption{Classical-track win-rate inference under two resampling units. The author-facing definition excludes identity and is the primary definition; the full-set row is a sensitivity analysis. The DGP-cluster interval is a sensitivity analysis, not the primary Monte Carlo interval.}
+\label{tab:classic-cluster}
+\end{table}

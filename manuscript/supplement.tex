@@ -1,0 +1,225 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\footnotesize}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\MASE}{\mathrm{MASE}}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\hbadness=10000
+\vbadness=10000
+\onehalfspacing
+\captionsetup{font=small,labelfont=bf}
+\title{Supplementary Material for\\Mean-Improving but Cellwise Unreliable: A Selection-Risk and Restoration Audit of Time-Series Preprocessing}
+\hypersetup{pdftitle={Supplementary Material: Mean-Improving but Cellwise Unreliable}}
+\author{Xinyuan Ren}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Scope, provenance, and status of the evidence}
+\label{sec:supp-scope}
+
+This supplement documents the protocol, derived tables, failure lists, label audit, restoration audit, and robustness analyses used in the main paper. The evidence is a controlled synthetic and rolling-origin study of classical transformations. It includes one secondary RevIN mechanism probe; the broader adaptive-normalization, EMD/VMD, and learned-decomposition families remain outside its direct scope. The classical track contains 81,000 cells and the deep track contains 32,400 cells. The deep primary analysis uses the 15 DGPs with a non-empty author-matched set. The classical descriptive analysis retains all 18 DGPs.
+
+The analysis separates three evidence layers. The six deep model-by-horizon effects are protocol-frozen primary effects. The model-by-horizon classical summaries, DGP-level summaries, contribution decomposition, unit reversals, label audit, and robustness tables are descriptive or post hoc. The failure and restoration audits describe data integrity and endpoint validity; they are not additional hypothesis tests. No exploratory result upgrades the claim attached to a primary effect. The local protocol is described as protocol-frozen, not externally preregistered.
+
+The raw result files and derived tables are retained with the project's provenance manifests. The classical track contains 30 replication files and 11 failure cells. The derived tables in the paper are generated from these files; no result is hand-entered.
+
+\section{Data-generating processes and transformations}
+\label{sec:supp-dgp}
+
+Each DGP produces 220 observations with a seasonal period of 52 and 30 replications. The 18 processes cover stationary, trend-stationary, difference-stationary, near-unit-root, fractional, seasonal, structural-break, and heteroskedastic structures. Table~\ref{tab:dgp-map} reports the DGP classes and the frozen author-matched sets. The map is a theoretical prior, not an independently validated ground truth. The near-unit-root rows are broad or ambiguous; the quadratic-trend, deterministic-seasonal, and trend-break rows are approximate or broad.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}p{0.22\linewidth}X@{}}
+\toprule
+DGP & Class & Frozen author-matched set\\
+\midrule
+\code{baseline} & stationary & outside primary deep family\\
+\code{stationary\_ar2} & stationary & outside primary deep family\\
+\code{linear\_trend} & trend-stationary & linear detrend, STL detrend\\
+\code{quadratic\_trend} & trend-stationary & linear detrend, STL detrend (approximate)\\
+\code{trend\_seasonal} & trend-stationary & linear detrend, STL detrend\\
+\code{random\_walk} & difference-stationary & difference\\
+\code{random\_walk\_drift} & difference-stationary & difference\\
+\code{near\_unit\_root\_90} & near-unit-root & difference, linear detrend (broad)\\
+\code{near\_unit\_root\_95} & near-unit-root & difference, linear detrend (broad)\\
+\code{near\_unit\_root\_99} & near-unit-root & difference, linear detrend (broad)\\
+\code{arfima\_d20} & fractional & fractional difference\\
+\code{arfima\_d40} & fractional & fractional difference\\
+\code{seasonal\_unit\_root} & seasonal unit root & seasonal difference\\
+\code{deterministic\_seasonal} & seasonal stationary & seasonal difference (approximate)\\
+\code{level\_break} & structural break & outside primary deep family\\
+\code{trend\_break} & structural break & linear detrend (approximate)\\
+\code{increasing\_variance} & heteroskedastic & log, Box--Cox\\
+\code{multiplicative\_variance} & heteroskedastic trend & log, Box--Cox, linear detrend\\
+\bottomrule
+\end{tabularx}
+\caption{Frozen DGP classes and author-matched transformations. The table reports the prior used in the primary design, not a data-driven label.}
+\label{tab:dgp-map}
+\end{table}
+
+The ten transformations are \code{none}, \code{difference}, \code{seasonal\_difference}, \code{fractional\_difference}, \code{log}, \code{boxcox}, \code{linear\_detrend}, \code{stl\_detrend}, \code{log+difference}, and \code{log+seasonal\_difference}. All transformations are fit on the training prefix for each horizon. The forecast is returned to the original scale or time grid before scoring. The no-processing condition is paired with every transformation in the same DGP--model--horizon--replication cell.
+
+\section{Model details and metrics}
+\label{sec:supp-models}
+
+The classical bank contains AR, ARIMA, ETS, gradient boosting, and UCM. The AR model selects lag and trend from a small training-only grid. ARIMA uses a fixed order. ETS uses additive trend. Gradient boosting uses lag features. UCM uses a local linear trend. These models are not pooled into a single ranking; the model-by-horizon summaries are reported separately.
+
+The deep bank contains a two-layer GRU with hidden size 64 and dropout 0.1 and a two-hidden-layer MLP with widths 128 and 64 and dropout 0.1. Both models use a lookback of 52, direct multi-horizon outputs, mean squared error, Adam with learning rate \(10^{-3}\), weight decay \(10^{-4}\), batch size 32, at most 100 epochs, at least 5 epochs, early-stopping patience 10, and gradient clipping at global norm 1.0. The main run uses one initialization per configuration. The GRU--MLP contrast is a model-class contrast, not a capacity intervention.
+
+MASE is the primary metric. The denominator is the mean absolute first difference of the original-scale training segment, and the forecast and target are scored on the original scale after restoration. sMAPE is the secondary metric. A cell is a win when the transformed forecast has lower MASE than the same-cell no-processing forecast. A cell is harmful when it has strictly higher MASE. The paired difference is \(\Delta=\MASE_{\mathrm{transform}}-\MASE_{\mathrm{none}}\).
+
+The deep effect is
+\[
+E_{m,h}=\frac{1}{15}\sum_{i\in\mathcal{I}_{15}}
+\left(\bar{\Delta}_{i,m,h,\mathrm{mis}}-\bar{\Delta}_{i,m,h,\mathrm{mat}}\right),
+\]
+with equal weight on the 15 primary DGPs. Confidence intervals use 10,000 stratified bootstrap draws that resample replications within each of the fixed primary DGPs. A DGP-cluster bootstrap is reported as a sensitivity analysis. The six effects use Benjamini--Hochberg adjustment. The classical primary intervals resample replications; the classical DGP-cluster interval is likewise a sensitivity analysis.
+
+\section{Author map and held-out label audit}
+\label{sec:supp-label}
+
+The author map is a theoretical prior. It assigns one or more plausible transformations to each DGP from the generating structure and is not an independently validated ground truth. To audit the map, we use replications 0--14 to select one transformation per DGP--model--horizon cell and replications 15--29 only for evaluation. Three selection rules are applied to the validation window: minimum mean MASE, minimum median MASE, and minimum 5--95\% winsorized mean MASE. The candidate set contains the same ten transformations, including no processing. A DGP is counted as concordant when at least 40\% of its cells select an author-matched transformation. The threshold is descriptive.
+
+Selection uncertainty is estimated by resampling the 15 validation replications within each cell, reselecting the transformation, and propagating the resulting map to the fixed evaluation window. The oracle-assisted diagnostic uses a cross-fitted comparison: for each target evaluation replication, the transformation is selected on the other fourteen evaluation replications and scored only on the target. The cell-level categories are descriptive: a cell can have no beneficial non-identity transformation, a beneficial transformation outside the author-matched set, or a beneficial transformation that the mean held-out selector misses.
+
+\input{data/generated/wp8_label_selection_table.tex}
+
+Across the three selection rules, the number of concordant DGPs ranges from 5 to 7 of 18 in the classical track and from 7 to 9 of 15 in the deep track. The mean-selection bootstrap intervals for author-cell share are 23.0--33.3\% classically and 35.6--50.0\% for the deep grid; the concordant-DGP count ranges from 4 to 7 and from 5 to 9 respectively. The mean modal-selection probability is 0.634 and 0.677, and only 26.7\% and 33.3\% of cells choose their modal transformation in at least 80\% of bootstrap draws. These results show that the map is not a fixed hidden label.
+
+\input{data/generated/wp8_oracle_table.tex}
+
+The oracle-assisted diagnostic is restricted to the 15 DGPs with a non-empty author map: 225 classical cells and 90 deep cells. In this mapping subset, 60 of 225 classical cells (26.7\%) and 22 of 90 deep cells (24.4\%) contain a beneficial transformation that the author-matched set does not contain. The mean held-out selector misses a beneficial transformation in 79 classical cells (35.1\%) and 22 deep cells (24.4\%). Only 24 classical cells (10.7\%) and 5 deep cells (5.6\%) have no beneficial non-identity transformation on the evaluation window. These categories are descriptive and do not identify causal mapping errors.
+
+\input{data/generated/wp8_crossfit_table.tex}
+
+To compare a deployable rule with the theoretical prior, we evaluate an author-prior policy and a validation-selected policy on the same 0--14 / 15--29 split. The author-prior policy chooses the best transform within the author-matched set, or no processing when the set is empty; the validation-selected policy chooses the best transform among all candidates. Validation selection lowers mean error relative to author prior, but the improvement is heterogeneous across cells.
+
+\input{data/generated/policy_summary_table.tex}
+
+\input{data/generated/policy_paired_table.tex}
+
+The detailed classical and deep mean-selection maps are reported below. The consensus transformation, its support, the author-map cell share, and the concordance indicator are retained for auditability.
+
+\input{data/generated/classic_heldout_label_table.tex}
+
+\input{data/generated/deep_heldout_label_table.tex}
+\section{Failures, unit reversals, and extreme errors}
+\label{sec:supp-failures}
+
+The classical track has 11 failures: ten non-finite forecasts and one model-fit failure. The deep track has five primary failures, all non-finite values after inverse transformation of Box--Cox forecasts. No failure is imputed. The failure table below lists all failures.
+
+\input{data/generated/failure_table.tex}
+
+The deep unit effects are reported in the table below. Three units reverse: GRU at horizon 4 on \code{deterministic\_seasonal} (\(-0.030\)), GRU at horizon 24 on \code{quadratic\_trend} (\(-3.786\)), and MLP at horizon 24 on \code{quadratic\_trend} (\(-0.948\)). The quadratic-trend case reverses in both models at horizon 24.
+
+\input{data/generated/deep_unit_table.tex}
+
+The largest successful deep MASE is 92.032. There are 1,542 successful cells with MASE greater than 10 and 15 with MASE greater than 50. These values are retained in the primary summaries. The winsorized robustness check clips cell-level differences at the 5th and 95th percentiles within each DGP--model--horizon--transformation group; it does not replace the primary analysis.
+
+\section{Restoration audit and anchor sensitivity}
+\label{sec:supp-restoration}
+
+The restoration-valid endpoint requires finite primary metrics and a finite round-trip audit value. The deep grid has 32,400 cells, 32,395 primary successes, and 32,372 restoration-valid successes. There are 24 non-finite round-trip audit records. Twenty-three have finite primary metrics and fail only the restoration audit; one overlaps a primary failure. The 23 restoration-only failures are therefore invisible under the conventional endpoint.
+
+\input{data/generated/restoration_table.tex}
+
+The anomaly is concentrated in \code{stationary\_ar2} at replication 18 (16 cells) and \code{near\_unit\_root\_99} at replication 20 (8 cells). The transformations involved are log, Box--Cox, log plus difference, and log plus seasonal difference, with six records each. The audit table below lists the 24 records.
+
+\input{data/generated/restoration_audit_table.tex}
+
+The anchor sensitivity covers 1,350 cells. A shifted anchor makes 794 cells (58.81\%) worse. The mean MASE increase is 0.205, and the linear-trend stratum has a mean increase of 0.346. This is an exploratory restoration diagnostic, not a comparison of admissible future-component reconstruction rules.
+
+\section{Robustness}
+\label{sec:supp-robustness}
+
+Table~\ref{tab:robustness-deep} reports the deep robustness results. The primary, median, winsorized, trend-excluded, R13, and R30 estimates have the same sign for all six model--horizon units. The magnitude changes with the tail treatment and with the exclusion of trend-dominated DGPs. The R13/R30 comparison is reported because the deep analysis was extended from 13 to 30 replications under a precision rule; it is not a preregistered sequential test.
+
+\input{data/generated/robustness_table.tex}
+
+The classical author-facing primary gap is 0.384 [0.270, 0.458], with identity excluded from the mismatched group. The corresponding full-set gap, including identity, is 0.369 [0.254, 0.442]. For the author-facing definition, excluding Box--Cox gives 0.299 [0.178, 0.380] and excluding the full log/Box--Cox family gives 0.088 [-0.049, 0.181]. The median, winsorized, trend-excluded, R13, R30, DGP-cluster, and top-1\% summaries are retained as sensitivity analyses; the full sensitivity tables report their exact definitions. The sign is stable under the primary replication analysis, while the magnitude is sensitive to the error summary and transform composition.
+
+\section{Inference sensitivity, transform composition, and secondary metric}
+\label{sec:supp-inference}
+
+The main tables separate the fixed-DGP and DGP-cluster resampling questions. This section reports the primary win/harm summaries, the full sensitivity tables, and the secondary sMAPE contrast. Positive effects mean that the mismatched group has a larger error penalty than the matched group.
+
+\input{data/generated/classic_primary_table.tex}
+
+\input{data/generated/deep_primary_table.tex}
+
+\input{data/generated/classic_cluster_inference_table.tex}
+
+\input{data/generated/deep_cluster_inference_table.tex}
+
+\input{data/generated/classic_gap_sensitivity_table.tex}
+
+\clearpage
+\input{data/generated/classic_transform_contributions_table.tex}
+
+\clearpage
+\input{data/generated/smape_effects_table.tex}
+
+\clearpage
+\section{M4 series-cluster inference}
+\label{sec:supp-m4-cluster}
+
+The M4 matched comparison uses series as the resampling unit and nests origins within series. The table reports win and harm rates for the primary diagnostic map, together with the corresponding sMAPE-direction rates.
+
+\input{data/generated/m4_cluster_ci_table.tex}
+
+\input{data/generated/m4_frequency_contrast_table.tex}
+
+\section{Initialization and restoration-family sensitivity}
+\label{sec:supp-final-sensitivity}
+
+The five-offset analysis uses the same 15 primary DGPs, 10 transformations, two models, three horizons, and 30 replications at each initialization offset. It holds the DGP sequence and transform pairing fixed and changes only initialization and training shuffle. Offset 0 and part of offset 3 use CUDA; offsets 1, 2, and 4 use CPU; the raw \code{device} column is retained so mixed execution can be reported as a sensitivity.
+
+The balanced-design ANOVA partitions the matched-versus-mismatched effect into DGP, initialization main effect, DGP-by-initialization interaction, replication within DGP, and residual offset-by-replication variation. The initialization main effect is below 0.2\% of the total sum of squares; the DGP-by-initialization interaction is below 2\%. Replication within DGP is the largest non-DGP component in most strata.
+
+\input{data/generated/deep_variance_partition_table.tex}
+
+\subsection{Representation bridge}
+\label{sec:supp-bridge}
+
+The representation bridge uses four representative DGPs, all ten transforms, three horizons, and 15 replications. Auto-ARIMA selects a small order grid by BIC on the training segment; GRU+RevIN uses the same GRU backbone with reversible per-window normalization. The bridge table reports median matched-gap attenuation. The mean Auto-ARIMA gap at horizon 4 is dominated by one extreme linear-trend cell and is retained only as a sensitivity. All three four-DGP cluster intervals for RevIN include zero, so the bridge is interpreted as a directional mechanism probe rather than as a general architecture conclusion.
+
+\input{data/generated/bridge_gap_table.tex}
+
+The restoration-family experiment holds the DGP and training protocol fixed while replacing unrestricted Box--Cox with bounded Box--Cox, Yeo--Johnson, and asinh. The comparison therefore separates a family-level restoration boundary from a parameterization and numerical-support boundary.
+
+\clearpage
+\input{data/generated/restoration_family_table.tex}
+
+\clearpage
+\input{data/generated/restoration_family_paired_table.tex}
+
+\section{Interpretation and scope}
+\label{sec:supp-scope-final}
+
+The supplementary results support the main paper's bounded conclusions. Restoration is an independent endpoint that can fail after a successful point forecast, and the tested family comparison locates the observed Box--Cox failure in parameterization and numerical support. Validation selection lowers mean error but remains cellwise unreliable, while candidate-set composition and label source change the matched--mismatched estimand. RevIN appears only as a secondary directional probe. These statements are restricted to the fixed synthetic grid, the tested model banks, and the external descriptive M4 protocol.
+
+\end{document}
+
+
+
+
+
+

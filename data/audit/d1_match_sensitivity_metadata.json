@@ -1,0 +1,98 @@
+{
+  "interpretation": "Positive effects mean matched transformations have lower mean MASE than mismatched transformations. These are post-hoc sensitivity calculations, not new confirmatory tests.",
+  "classic_subsets": {
+    "full_frozen_18": [
+      "arfima_d20",
+      "arfima_d40",
+      "baseline",
+      "deterministic_seasonal",
+      "increasing_variance",
+      "level_break",
+      "linear_trend",
+      "multiplicative_variance",
+      "near_unit_root_90",
+      "near_unit_root_95",
+      "near_unit_root_99",
+      "quadratic_trend",
+      "random_walk",
+      "random_walk_drift",
+      "seasonal_unit_root",
+      "stationary_ar2",
+      "trend_break",
+      "trend_seasonal"
+    ],
+    "exclude_ambiguous_or_approximate": [
+      "arfima_d20",
+      "arfima_d40",
+      "baseline",
+      "deterministic_seasonal",
+      "increasing_variance",
+      "level_break",
+      "linear_trend",
+      "multiplicative_variance",
+      "random_walk",
+      "random_walk_drift",
+      "seasonal_unit_root",
+      "stationary_ar2",
+      "trend_seasonal"
+    ],
+    "direct_only": [
+      "arfima_d20",
+      "arfima_d40",
+      "baseline",
+      "increasing_variance",
+      "level_break",
+      "linear_trend",
+      "random_walk",
+      "random_walk_drift",
+      "seasonal_unit_root",
+      "stationary_ar2",
+      "trend_seasonal"
+    ]
+  },
+  "deep_subsets": {
+    "full_frozen_15": [
+      "arfima_d20",
+      "arfima_d40",
+      "deterministic_seasonal",
+      "increasing_variance",
+      "linear_trend",
+      "multiplicative_variance",
+      "near_unit_root_90",
+      "near_unit_root_95",
+      "near_unit_root_99",
+      "quadratic_trend",
+      "random_walk",
+      "random_walk_drift",
+      "seasonal_unit_root",
+      "trend_break",
+      "trend_seasonal"
+    ],
+    "exclude_ambiguous_or_approximate": [
+      "arfima_d20",
+      "arfima_d40",
+      "deterministic_seasonal",
+      "increasing_variance",
+      "linear_trend",
+      "multiplicative_variance",
+      "random_walk",
+      "random_walk_drift",
+      "seasonal_unit_root",
+      "trend_seasonal"
+    ],
+    "direct_only": [
+      "arfima_d20",
+      "arfima_d40",
+      "increasing_variance",
+      "linear_trend",
+      "random_walk",
+      "random_walk_drift",
+      "seasonal_unit_root",
+      "trend_seasonal"
+    ]
+  },
+  "bootstrap_draws": 10000,
+  "deep_primary_seed": 20261128,
+  "post_hoc_sensitivity_seed": 20261203,
+  "deep_full_effect_reproduction": "full_frozen_15 deep effects should reproduce primary_effects.csv up to published rounding because the same archived per-DGP effects are used."
+}

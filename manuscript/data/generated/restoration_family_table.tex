@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Restoration-family comparison. Success requires a finite restored forecast and finite metrics. The bounded Box--Cox parameter is restricted to $[-1,1]$; Yeo--Johnson is restricted to $[-2,2]$.}
+\label{tab:restoration-family}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Track & Transformation & Cells & Failures & Success & BC $\lambda$ median & YJ $\lambda$ median \\
+\midrule
+Classic & \code{asinh} & 8,100 & 0 & 100.00\% & -- & -- \\
+Classic & \code{boxcox} & 8,100 & 10 & 99.88\% & 0.7369 & -- \\
+Classic & \code{boxcox\_bounded} & 8,100 & 3 & 99.96\% & 0.7369 & -- \\
+Classic & \code{none} & 8,100 & 0 & 100.00\% & -- & -- \\
+Classic & \code{yeojohnson} & 8,100 & 0 & 100.00\% & -- & 0.7408 \\
+Deep & \code{asinh} & 3,240 & 0 & 100.00\% & -- & -- \\
+Deep & \code{boxcox} & 3,240 & 6 & 99.81\% & 0.7369 & -- \\
+Deep & \code{boxcox\_bounded} & 3,240 & 3 & 99.91\% & 0.7369 & -- \\
+Deep & \code{none} & 3,240 & 0 & 100.00\% & -- & -- \\
+Deep & \code{yeojohnson} & 3,240 & 0 & 100.00\% & -- & 0.7408 \\
+\bottomrule
+\end{tabular}
+\end{table}

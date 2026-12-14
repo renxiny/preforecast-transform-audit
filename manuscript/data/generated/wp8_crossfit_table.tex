@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Track & Comparator & $\Delta$MASE [95\% CI] & Win rate [95\% CI] & Cells/origin\\
+\midrule
+Classical & Cross-fit, all transforms & -0.698 [-0.733, -0.666] & 52.0\% [50.2, 53.7] & 270.0 \\
+Classical & Cross-fit, non-identity & -0.698 [-0.730, -0.667] & 57.0\% [54.7, 59.0] & 270.0 \\
+Classical & Cross-fit, author-matched & -0.615 [-0.653, -0.577] & 55.4\% [53.5, 57.2] & 225.0 \\
+Deep & Cross-fit, all transforms & -1.864 [-1.998, -1.728] & 69.3\% [67.1, 71.6] & 90.0 \\
+Deep & Cross-fit, non-identity & -1.861 [-2.000, -1.732] & 71.4\% [69.0, 73.8] & 90.0 \\
+Deep & Cross-fit, author-matched & -1.612 [-1.715, -1.506] & 65.0\% [62.8, 67.3] & 90.0 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-fitted oracle-assisted comparators within replications 15--29. For each target replication, the transform is selected on the other fourteen evaluation replications and evaluated only on the target replication. ``Author-matched'' restricts the candidate set to the frozen author map and therefore measures a label-prior benchmark rather than an unrestricted oracle.}
+\label{tab:wp8-crossfit}
+\end{table}

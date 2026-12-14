@@ -1,0 +1,18 @@
+{
+  "bootstrap_draws": 10000,
+  "classic_transform_gap_check": {
+    "gap_check": 0.3692152720546793,
+    "component_sum": 0.3692152720546802
+  },
+  "deep_identity_policy": "exclude none from mismatched group",
+  "outputs": [
+    "classic_transform_contributions.csv",
+    "classic_gap_sensitivity.csv",
+    "classic_smape_effects.csv",
+    "classic_dgp_cluster_ci.csv",
+    "deep_transform_contributions.csv",
+    "deep_gap_sensitivity.csv",
+    "deep_smape_effects.csv",
+    "deep_dgp_cluster_ci.csv"
+  ]
+}

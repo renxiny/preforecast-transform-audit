@@ -1,0 +1,21 @@
+﻿数字,稿中位置,源文件,筛选条件,作者原值,本次复算值,是否定位成功,备注
+53.8%,正文 + Table 6 D1,results/production_grid_final.csv,"matched==True; 胜率=MASE < 同(dgp,rep,h,model)的none_MASE; 全部格",53.8%,53.7821%,是,正文口径=对症 vs 什么都不做(none); 与"对症 vs 不对症"是两个不同 estimand
+34.6%,正文 + Table 6 D1,results/production_grid_final.csv,"matched==False 的所有格(含 transform=='none' 自比格,其 beats_none 必为False); 胜率=MASE < 同(dgp,rep,h,model)的none_MASE",34.6%,34.5902%,是,口径冲突: 作者notebook排除none自比格后报39.1%; 稿中34.6%含none格; matched组53.8%不含none格故不受影响; 两者差=19.19个百分点
+39.1%,作者notebook单元格输出(非稿中数字),notebook/stationarity_reproducibility.ipynb 输出 + results/production_grid_final.csv,"matched==False 且 transform!='none'; 胜率=MASE < none_MASE",39.1%,39.1022%,是,作者口径; 与稿中34.6%的差异仅来自是否计入none自比格; 必须在正文/补充材料中说明选哪个
+1.725,正文 + Table 6 D1,results/production_grid_final.csv,matched==True 的格级 MASE 均值,1.725,1.724683,是,均值口径=格级算术平均(非中位数; 非DGP加权)
+2.105,正文 + Table 6 D1,results/production_grid_final.csv,matched==False 的格级 MASE 均值(含 none 自比格),2.105,2.104961,是,若排除none格则为2.120723; 稿中2.105与34.6%同一口径(含none); 非中位数非DGP加权
+2.226,Table 6 H1,results/paired_tests.csv,"transform=='log'; mean_MASE",2.226,2.226196,是,同DGP内与none配对; n=3510
+2.227,Table 6 H1,results/paired_tests.csv,"transform=='boxcox'; mean_MASE",2.227,2.226810,是,n=3509; 唯一失败格来源
+1.984,Table 6 H1,results/paired_tests.csv,none_MASE(基线均值),1.984,1.984120,是,boxcox 配对基线为1.984343(少1格)
+0.370,Table 6 H9 + 正文,results/selector_results.csv,"method=='oos_validation'; mean(regret)",0.370,0.370426,是,从production_grid_final.csv按oralce=min(同dgp,rep,h跨10变换均值MASE)复算完全一致
+0.652,Table 6 H9 + 正文,results/selector_results.csv,"method=='unit_root_rule'; mean(regret)",0.652,0.651764,是,ADF+KPSS规则; 只用series[:-4]判一次
+0.674,Table 6 H9,results/selector_results.csv,"method=='blanket_detrend'; mean(regret)",0.674,0.673774,是,regret=val-oracle(差值非比值)
+0.847,Table 6 H9,results/selector_results.csv,"method=='none'; mean(regret)",0.847,0.846647,是,同上
+0.927,Table 6 H9 + 正文,results/selector_results.csv,"method=='blanket_difference'; mean(regret)",0.927,0.927396,是,同上
+43%,Table 6 H9 下方,由0.370/0.652推出,1-0.370/0.652,43%,43.2%,是,非独立数字; 稿中应注明"由regret比值推出"
+60%,Table 6 H9 下方,由0.370/0.927推出,1-0.370/0.927,60%,60.1%,是,非独立数字; 稿中应注明"由regret比值推出"
+2.678,Table 6 H4 (h=24),results/production_grid_final.csv,"h==24; stl_detrend 与 linear_detrend 的MASE均值再平均(去趋势族)",2.678,2.678376,是,stl=2.638752; linear=2.718000; 稿中未写明是两变换平均,需补注
+2.965,Table 6 H4 (h=24),results/production_grid_final.csv,"h==24; transform=='none'; MASE均值",2.965,2.964816,是,
+3.077,Table 6 H4 (h=24),results/production_grid_final.csv,"h==24; transform=='difference'; MASE均值",3.077,3.076845,是,fractional_difference=3.076784 与几乎相同; 稿中需明确3.077对应difference
++0.122,Stage 分解段 + H4,results/mediation_by_family.csv,"family=='differencing'; C_total",+0.122,+0.121853,是,Baron-Kenny总效应; 依赖StationarityToolkit的上游测量
+-0.196,Stage 分解段 + H4,results/mediation_by_family.csv,"family=='detrending'; C_total",-0.196,-0.196314,是,同上

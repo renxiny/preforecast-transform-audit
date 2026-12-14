@@ -1,0 +1,14 @@
+frequency,category,eligible,selected
+monthly,Macro,4595,33
+monthly,Micro,3714,26
+monthly,Demographic,3707,26
+monthly,Industry,2636,19
+monthly,Finance,2061,15
+monthly,Other,50,1
+daily,Finance,1414,56
+daily,Micro,1336,53
+daily,Industry,114,4
+daily,Macro,86,3
+daily,Other,83,3
+daily,Demographic,10,1
+hourly,Other,245,245

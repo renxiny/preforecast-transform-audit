@@ -1,0 +1,21 @@
+\begin{longtable}{@{}p{0.20\linewidth}p{0.18\linewidth}p{0.10\linewidth}rp{0.18\linewidth}r@{}}
+\toprule
+DGP & Transformation & Model & $h$ & Status & Cells\\
+\midrule
+\endhead
+increasing\_variance & boxcox & UCM & 24 & nonfinite\_forecast & 1 \\
+near\_unit\_root\_90 & boxcox & UCM & 12 & nonfinite\_forecast & 1 \\
+near\_unit\_root\_95 & boxcox & UCM & 24 & nonfinite\_forecast & 1 \\
+near\_unit\_root\_99 & boxcox & AR & 24 & nonfinite\_forecast & 1 \\
+near\_unit\_root\_99 & boxcox & ETS & 24 & nonfinite\_forecast & 1 \\
+near\_unit\_root\_99 & boxcox & UCM & 24 & nonfinite\_forecast & 1 \\
+random\_walk & boxcox & UCM & 12 & nonfinite\_forecast & 1 \\
+random\_walk & boxcox & UCM & 24 & nonfinite\_forecast & 3 \\
+trend\_break & seasonal\_difference & ARIMA & 12 & model\_fit\_failed & 1 \\
+near\_unit\_root\_99 & boxcox & GRU & 4 & nonfinite\_forecast & 1 \\
+near\_unit\_root\_99 & boxcox & GRU & 12 & nonfinite\_forecast & 1 \\
+near\_unit\_root\_99 & boxcox & MLP & 12 & nonfinite\_forecast & 1 \\
+near\_unit\_root\_99 & boxcox & MLP & 24 & nonfinite\_forecast & 1 \\
+random\_walk & boxcox & GRU & 12 & nonfinite\_forecast & 1 \\
+\bottomrule
+\end{longtable}

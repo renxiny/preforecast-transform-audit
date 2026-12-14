@@ -1,0 +1,174 @@
+{
+  "created_at": "2026-12-08T19:28:14.069078+08:00",
+  "scope": "M4 classical-model pilot; descriptive runtime and failure audit; no main effect",
+  "runtime_definition": "per-cell runtime is bank() training time divided equally across five models; transform fitting and metric computation are excluded",
+  "protocol_version": "m4-classic-pilot-k8-v1",
+  "series": 60,
+  "cells": 72000,
+  "cells_expected": 72000,
+  "balanced_grid": true,
+  "model_fit_success_rate": 0.9994305555555556,
+  "primary_success_rate": 0.9858472222222222,
+  "restoration_valid_rate": 0.9795694444444445,
+  "status_counts": {
+    "ok": 70981,
+    "nonfinite_restored_forecast": 978,
+    "model_fit_failed": 41
+  },
+  "roundtrip_status_counts": {
+    "ok": 71065,
+    "nonfinite_restored": 520,
+    "roundtrip_tolerance_failed": 415
+  },
+  "mase_denominator_failures": 0,
+  "log_boxcox_availability": {
+    "eligible": 28800,
+    "cells": 28800,
+    "availability": 1.0
+  },
+  "by_frequency": {
+    "daily": {
+      "cells": 24000,
+      "model_fit_success_rate": 0.9992083333333334,
+      "primary_success_rate": 0.9860833333333333,
+      "restoration_valid_rate": 0.975375,
+      "runtime_s_total": 630.1391360998975
+    },
+    "hourly": {
+      "cells": 24000,
+      "model_fit_success_rate": 1.0,
+      "primary_success_rate": 0.982125,
+      "restoration_valid_rate": 0.982125,
+      "runtime_s_total": 1586.0132574999648
+    },
+    "monthly": {
+      "cells": 24000,
+      "model_fit_success_rate": 0.9990833333333333,
+      "primary_success_rate": 0.9893333333333333,
+      "restoration_valid_rate": 0.9812083333333333,
+      "runtime_s_total": 501.97037620003243
+    }
+  },
+  "by_model": {
+    "ar": {
+      "cells": 14400,
+      "model_fit_success_rate": 1.0,
+      "primary_success_rate": 0.9955555555555555,
+      "restoration_valid_rate": 0.9870138888888889
+    },
+    "arima": {
+      "cells": 14400,
+      "model_fit_success_rate": 0.9971527777777778,
+      "primary_success_rate": 0.9899305555555555,
+      "restoration_valid_rate": 0.9841666666666666
+    },
+    "ets": {
+      "cells": 14400,
+      "model_fit_success_rate": 1.0,
+      "primary_success_rate": 0.9770138888888888,
+      "restoration_valid_rate": 0.9722916666666667
+    },
+    "ucm": {
+      "cells": 14400,
+      "model_fit_success_rate": 1.0,
+      "primary_success_rate": 0.974375,
+      "restoration_valid_rate": 0.9681944444444445
+    },
+    "gb": {
+      "cells": 14400,
+      "model_fit_success_rate": 1.0,
+      "primary_success_rate": 0.9923611111111111,
+      "restoration_valid_rate": 0.9861805555555555
+    }
+  },
+  "by_transform": {
+    "none": {
+      "cells": 7200,
+      "primary_success_rate": 1.0,
+      "restoration_valid_rate": 1.0,
+      "failure_count": 0
+    },
+    "difference": {
+      "cells": 7200,
+      "primary_success_rate": 1.0,
+      "restoration_valid_rate": 1.0,
+      "failure_count": 0
+    },
+    "seasonal_difference": {
+      "cells": 7200,
+      "primary_success_rate": 1.0,
+      "restoration_valid_rate": 1.0,
+      "failure_count": 0
+    },
+    "fractional_difference": {
+      "cells": 7200,
+      "primary_success_rate": 0.9943055555555556,
+      "restoration_valid_rate": 0.9943055555555556,
+      "failure_count": 41
+    },
+    "log": {
+      "cells": 7200,
+      "primary_success_rate": 1.0,
+      "restoration_valid_rate": 1.0,
+      "failure_count": 0
+    },
+    "boxcox": {
+      "cells": 7200,
+      "primary_success_rate": 0.8641666666666666,
+      "restoration_valid_rate": 0.8013888888888889,
+      "failure_count": 978
+    },
+    "linear_detrend": {
+      "cells": 7200,
+      "primary_success_rate": 1.0,
+      "restoration_valid_rate": 1.0,
+      "failure_count": 0
+    },
+    "stl_detrend": {
+      "cells": 7200,
+      "primary_success_rate": 1.0,
+      "restoration_valid_rate": 1.0,
+      "failure_count": 0
+    },
+    "log+difference": {
+      "cells": 7200,
+      "primary_success_rate": 1.0,
+      "restoration_valid_rate": 1.0,
+      "failure_count": 0
+    },
+    "log+seasonal_difference": {
+      "cells": 7200,
+      "primary_success_rate": 1.0,
+      "restoration_valid_rate": 1.0,
+      "failure_count": 0
+    }
+  },
+  "runtime_s_total": 2718.122769799895,
+  "environment": {
+    "python_executable": "D:\\xuexi\\yanjiusheng\\预印本复现\\.venv\\Scripts\\python.exe",
+    "python_version": "3.12.0",
+    "numpy_version": "2.0.0",
+    "pandas_version": "2.2.2",
+    "scipy_version": "1.13.1",
+    "statsmodels_version": "0.14.2",
+    "lightgbm_version": "4.5.0"
+  },
+  "source": {
+    "source_root": "D:\\xuexi\\yanjiusheng\\预印本复现\\src",
+    "files": {
+      "transformations_fixed.py": {
+        "path": "D:\\xuexi\\yanjiusheng\\预印本复现\\src\\transformations_fixed.py",
+        "sha256": "582098d061d1a3a67bb5623dd9638e9719fb060514e4a8285591f3979c59c9d2"
+      },
+      "production_run.py": {
+        "path": "D:\\xuexi\\yanjiusheng\\预印本复现\\src\\production_run.py",
+        "sha256": "3965af2f6ad800359d10bf08d35cbdd9bc265933cc9e7e52a686aa59bdd26080"
+      }
+    }
+  },
+  "outputs": {
+    "cells": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\pilot_classic_cells.csv",
+    "runtime": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\pilot_runtime.csv",
+    "failures": "D:\\xuexi\\yanjiusheng\\非平稳\\boundary_paper\\data\\real\\derived\\pilot_failures.csv"
+  }
+}

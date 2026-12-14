@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Model & $h$ & Primary & Median & Winsor & Trend-excl. & R13 & R30\\
+\midrule
+GRU & 4 & 0.979 & 0.938 & 0.959 & 0.312 & 0.925 & 0.979 \\
+GRU & 12 & 1.586 & 1.514 & 1.576 & 0.459 & 1.542 & 1.586 \\
+GRU & 24 & 1.073 & 1.352 & 1.075 & 0.535 & 1.012 & 1.073 \\
+MLP & 4 & 0.775 & 0.722 & 0.740 & 0.457 & 0.784 & 0.775 \\
+MLP & 12 & 0.938 & 0.819 & 0.902 & 0.568 & 0.919 & 0.938 \\
+MLP & 24 & 2.386 & 2.257 & 2.345 & 0.701 & 2.260 & 2.386 \\
+\bottomrule
+\end{tabular}
+\caption{Deep-track robustness of the matched-versus-mismatched effect. All entries are the DGP-equal mean effect. Median uses median differences; winsorization clips cell-level $\Delta$MASE at the 5th and 95th percentiles within DGP--model--horizon--transformation groups; trend-excluded removes five drift/trend DGPs. R13 and R30 use 13 and 30 replications. All specifications exclude the no-processing identity from the mismatched group.}
+\label{tab:robustness-deep}
+\end{table}
